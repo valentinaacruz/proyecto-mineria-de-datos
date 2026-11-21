@@ -1,0 +1,23 @@
+{
+ "nombre": "k_means_dtw",
+ "autor": "Abraham Nava",
+ "algoritmo": "K-means con Dynamic Time Warping (DBA)",
+ "entrada": "trayectoria_centrada",
+ "parametros": {
+  "n_init": 5,
+  "max_iter": 25,
+  "max_iter_barycenter": 30,
+  "tol": 0.0001,
+  "n_submuestra": 5000,
+  "metric_params": {
+   "global_constraint": "sakoe_chiba",
+   "sakoe_chiba_radius": 1
+  }
+ },
+ "semilla": 20261118,
+ "k_elegido": 4,
+ "nota_k": "regla de la fase 1: cumple T2 y T4, mejor T3",
+ "segundos": 3148.1,
+ "n_replicas": 20,
+ "notas": "Trayectorias electorales centradas; DTW con banda Sakoe-Chiba radio=1; baricentros DBA ajustados sobre una submuestra aleatoria (mejor de n_init reinicios en paralelo) y asignación DTW exacta a todas las secciones. La matriz de distancias DTW (silueta) y la asignación usan un kernel numba verificado contra tslearn.cdist_dtw (diferencia máxima 0) al inicio de cada corrida. Corrido un k por proceso con checkpoint."
+}

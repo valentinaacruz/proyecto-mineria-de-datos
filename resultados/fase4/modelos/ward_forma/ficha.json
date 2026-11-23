@@ -1,0 +1,18 @@
+{
+ "nombre": "ward_forma",
+ "autor": "José Julián Pérez Bustamante",
+ "algoritmo": "Jerárquico aglomerativo, enlace de Ward (exacto, fastcluster.linkage_vector)",
+ "entrada": "forma",
+ "parametros": {
+  "enlace": "ward",
+  "metrica": "euclidiana",
+  "submuestra": null,
+  "corte": "maxclust"
+ },
+ "semilla": 20261118,
+ "k_elegido": null,
+ "nota_k": "ningún k cumple T2 y T4: el modelo no tiene k elegido (se reporta igual)",
+ "segundos": 443.7,
+ "n_replicas": 20,
+ "notas": "Ward exacto sobre las 60,934 secciones (sin submuestra ni asignación posterior): fastcluster.linkage_vector usa la cadena de vecinos más cercanos con memoria O(n·d). El árbol se corta en k grupos con fcluster(maxclust). Se verifica al inicio que coincide con scipy.cluster.hierarchy.linkage(method='ward') en 3,000 secciones (ARI = 1 para k = 4 a 7). Ward es determinista: la semilla no cambia el resultado, solo distingue las llamadas en caché. Ningún k cumple T2 (ARI bootstrap 0.22-0.26): los cortes superiores del árbol cambian al remuestrear municipios, consistente con datos que forman un continuo (riesgo R1). La variante con submuestra y centroide más cercano (contrato §6.4) da 0.40-0.61 sin patrón por tamaño y se parece más a K-means: ver sensibilidad_submuestra.csv."
+}

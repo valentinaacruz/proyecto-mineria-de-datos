@@ -1,0 +1,300 @@
+{
+ "forma": {
+  "configuraciones_dbscan": 50,
+  "max_grupos_5pct_real": 1,
+  "max_grupos_5pct_nulo": 1,
+  "max_grupos_1pct_real": 1,
+  "max_grupos_1pct_nulo": 1,
+  "max_pct_segundo_grupo_real": 0.392,
+  "max_pct_segundo_grupo_nulo": 0.112,
+  "hdbscan": [
+   {
+    "min_cluster_size": 100,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 99.84,
+    "pct_mayor": 0.16,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 100,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 99.83,
+    "pct_mayor": 0.17,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 300,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 99.47,
+    "pct_mayor": 0.53,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 300,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 99.51,
+    "pct_mayor": 0.49,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 1000,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 98.36,
+    "pct_mayor": 1.64,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 1000,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 98.36,
+    "pct_mayor": 1.64,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 3000,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 95.08,
+    "pct_mayor": 4.92,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 3000,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 95.08,
+    "pct_mayor": 4.92,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   }
+  ]
+ },
+ "forma_sin_nivel": {
+  "configuraciones_dbscan": 50,
+  "max_grupos_5pct_real": 1,
+  "max_grupos_5pct_nulo": 1,
+  "max_grupos_1pct_real": 1,
+  "max_grupos_1pct_nulo": 1,
+  "max_pct_segundo_grupo_real": 0.274,
+  "max_pct_segundo_grupo_nulo": 0.1,
+  "hdbscan": [
+   {
+    "min_cluster_size": 100,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 86.72,
+    "pct_mayor": 13.28,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 1
+   },
+   {
+    "min_cluster_size": 100,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 99.84,
+    "pct_mayor": 0.16,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 300,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 99.51,
+    "pct_mayor": 0.49,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 300,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 99.51,
+    "pct_mayor": 0.49,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 1000,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 98.36,
+    "pct_mayor": 1.64,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 1000,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 98.36,
+    "pct_mayor": 1.64,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 3000,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 95.07,
+    "pct_mayor": 4.93,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 3000,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 95.08,
+    "pct_mayor": 4.92,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   }
+  ]
+ },
+ "trayectoria_centrada": {
+  "configuraciones_dbscan": 50,
+  "max_grupos_5pct_real": 2,
+  "max_grupos_5pct_nulo": 1,
+  "max_grupos_1pct_real": 2,
+  "max_grupos_1pct_nulo": 1,
+  "max_pct_segundo_grupo_real": 5.163,
+  "max_pct_segundo_grupo_nulo": 0.479,
+  "hdbscan": [
+   {
+    "min_cluster_size": 100,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 86.65,
+    "pct_mayor": 13.35,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 1
+   },
+   {
+    "min_cluster_size": 100,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 99.83,
+    "pct_mayor": 0.17,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 300,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 86.65,
+    "pct_mayor": 13.35,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 1
+   },
+   {
+    "min_cluster_size": 300,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 99.51,
+    "pct_mayor": 0.49,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 0,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 1000,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 98.36,
+    "pct_mayor": 1.64,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 1000,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 98.36,
+    "pct_mayor": 1.64,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 3000,
+    "min_samples": 25,
+    "datos": "real",
+    "grupos": 1,
+    "pct_ruido": 95.08,
+    "pct_mayor": 4.92,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   },
+   {
+    "min_cluster_size": 3000,
+    "min_samples": 25,
+    "datos": "nulo",
+    "grupos": 1,
+    "pct_ruido": 95.08,
+    "pct_mayor": 4.92,
+    "pct_segundo": 0.0,
+    "grupos_1pct": 1,
+    "grupos_5pct": 0
+   }
+  ]
+ },
+ "segundos": 1574.8
+}

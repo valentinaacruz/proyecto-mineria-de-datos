@@ -1,0 +1,22 @@
+|--- pct_internet <= 0.533
+|   |--- pct_pobreza_extrema <= 10.178
+|   |   |--- ocupantes_por_vivienda <= 3.725
+|   |   |   |--- class: 3
+|   |   |--- ocupantes_por_vivienda >  3.725
+|   |   |   |--- class: 1
+|   |--- pct_pobreza_extrema >  10.178
+|   |   |--- seccion_rural <= 0.500
+|   |   |   |--- class: 2
+|   |   |--- seccion_rural >  0.500
+|   |   |   |--- class: 2
+|--- pct_internet >  0.533
+|   |--- pct_ingreso_inferior_lp <= 24.874
+|   |   |--- pct_imss <= 0.578
+|   |   |   |--- class: 0
+|   |   |--- pct_imss >  0.578
+|   |   |   |--- class: 3
+|   |--- pct_ingreso_inferior_lp >  24.874
+|   |   |--- pct_0_14 <= 0.216
+|   |   |   |--- class: 0
+|   |   |--- pct_0_14 >  0.216
+|   |   |   |--- class: 0

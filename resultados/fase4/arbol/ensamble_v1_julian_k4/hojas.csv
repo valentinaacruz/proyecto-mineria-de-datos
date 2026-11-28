@@ -1,0 +1,9 @@
+hoja,grupo_predicho,secciones,pct_LN,pureza,regla
+13,0,18961,26.36,0.757,pct_internet > 0.533 y pct_ingreso_inferior_lp > 24.9 y pct_0_14 <= 0.216
+14,0,9351,22.02,0.498,pct_internet > 0.533 y pct_ingreso_inferior_lp > 24.9 y pct_0_14 > 0.216
+10,0,803,1.41,0.537,pct_internet > 0.533 y pct_ingreso_inferior_lp <= 24.9 y pct_imss <= 0.578
+4,1,6578,12.56,0.538,pct_internet <= 0.533 y pct_pobreza_extrema <= 10.2 y ocupantes_por_vivienda > 3.72
+6,2,5914,12.15,0.498,pct_internet <= 0.533 y pct_pobreza_extrema > 10.2 y seccion_rural <= 0.5
+7,2,8024,10.26,0.428,pct_internet <= 0.533 y pct_pobreza_extrema > 10.2 y seccion_rural > 0.5
+3,3,10002,12.92,0.272,pct_internet <= 0.533 y pct_pobreza_extrema <= 10.2 y ocupantes_por_vivienda <= 3.72
+11,3,1301,2.32,0.783,pct_internet > 0.533 y pct_ingreso_inferior_lp <= 24.9 y pct_imss > 0.578

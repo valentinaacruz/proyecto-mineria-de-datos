@@ -1,0 +1,21 @@
+{
+ "nombre": "mezcla_gaussiana_forma",
+ "autor": "Cruz Mendoza Valentina Ayelen",
+ "algoritmo": "Mezcla de gaussianas (EM, covarianza completa), etiqueta = máxima probabilidad posterior",
+ "entrada": "forma",
+ "parametros": {
+  "covariance_type": "full",
+  "n_init": 5,
+  "max_iter": 500,
+  "tol": 0.001,
+  "reg_covar": 1e-06,
+  "init_params": "kmeans",
+  "seleccion": "covariance_type por BIC (seleccion_bic.csv)"
+ },
+ "semilla": 20261118,
+ "k_elegido": 6,
+ "nota_k": "regla de la fase 1: cumple T2 y T4, mejor T3",
+ "segundos": 322.5,
+ "n_replicas": 20,
+ "notas": "GMM con covarianza completa (elegida por BIC frente a diag, tied y spherical en todos los k; seleccion_bic.csv), 5 inicios por ajuste, etiqueta = máxima probabilidad posterior. T2 (ARI bootstrap): 0.48-0.66. Silueta real vs p95 del nulo (T1): k=4: 0.096 vs 0.123, k=5: 0.109 vs 0.111, k=6: 0.105 vs 0.102, k=7: 0.101 vs 0.105. k elegido: 6. La silueta no se usa para elegir k (fase 1 §3.3): solo entra en T1, contra el nulo. Si se eligiera por silueta máxima saldría k=5 (0.109), pero las siluetas van de 0.096 a 0.109, muy por debajo de 0.25 y del orden del nulo (0.102-0.123); además la GMM no optimiza distancias euclidianas, así que la silueta penaliza sus componentes elípticos y traslapados. A considerar para el ensamble: k=5 tiene la mejor silueta y el mejor T2 (0.659); k=6 queda elegido por la regla porque gana en T3 (0.057 frente a 0.114), aunque su T2 (0.603) queda justo en el umbral de 0.60. Pertenencia máxima media 0.73-0.80 (incertidumbre.csv); las probabilidades de cada k están en pertenencias.csv.gz (milésimas enteras, mismo orden de secciones que particiones.csv.gz)."
+}

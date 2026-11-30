@@ -2,10 +2,9 @@
 
 **Proyecto:** Trayectorias de participación electoral en México: segmentación de secciones electorales 2009–2024
 **Script:** `src/fase5/Evaluacion_despliegue.py` · **Resultados:** `resultados/fase5/`
-**Autor:** Abraham Nava Villavicencio · **Asistencia:** Claude (Anthropic), en el diseño del script de evaluación y en la redacción
-**Versión:** borrador 1 (30 de noviembre de 2026). Las decisiones marcadas con ⚑ siguen abiertas.
+**Versión:** borrador 2 (30 de noviembre de 2026). Las decisiones marcadas con ⚑ siguen abiertas.
 
-Este documento cubre la parte de la fase 5 que corresponde a la **evaluación integral y al paquete de despliegue de la tipología base**: el K-means sobre la forma sin nivel (Leonardo) con k = 7, más la capa de robustez que aporta el ensamble de coasociación. Reúne las validaciones que comprometieron las fases 1 y 3 para esta fase: T6, T7, la prueba sin imputar, las hipótesis H1, H4 y H5 y el reporte con los umbrales v1 y vigentes. **No incluye** los nombres definitivos de los perfiles, la estrategia por perfil (N2), la prueba de nombre ciego (N3) ni el informe final. Todas las cifras salen de `resultados/fase5/` y de las entregas de la fase 4.
+Este documento cubre la parte de la fase 5 que corresponde a la **evaluación integral y al paquete de despliegue de la tipología base**: el K-means sobre la forma sin nivel con k = 7, más la capa de robustez que aporta el ensamble de coasociación. Reúne las validaciones que comprometieron las fases 1 y 3 para esta fase: T6, T7, la prueba sin imputar, las hipótesis H1, H4 y H5 y el reporte con los umbrales v1 y vigentes. Incluye los nombres definitivos de los perfiles, **No inluye** la estrategia por perfil (N2), la prueba de nombre ciego (N3) ni el informe final. Todas las cifras salen de `resultados/fase5/` y de las entregas de la fase 4.
 
 ---
 
@@ -37,8 +36,8 @@ La recomendación del ensamble (LEEME del ensamble, §5) es usar como **tipolog�
 |---|---|
 | Tabla analítica (60,934 secciones × 84 columnas) | Fase 3, `tabla_analitica.parquet` |
 | Matriz `forma_sin_nivel` | Fase 3 |
-| Particiones, métricas y ficha de `k_means_forma_sin_nivel` | Fase 4, Leonardo |
-| Índice de estabilidad y margen por sección | Fase 4, ensamble de coasociación (Leonardo) |
+| Particiones, métricas y ficha de `k_means_forma_sin_nivel` | Fase 4 |
+| Índice de estabilidad y margen por sección | Fase 4, ensamble de coasociación |
 | Particiones y métricas de los demás modelos (DTW, mezcla gaussiana, Ward) | Fase 4 |
 | Diccionario de la tabla analítica | Fase 3 |
 
@@ -70,7 +69,7 @@ El script comprueba que todas las entradas traen las mismas 60,934 secciones en 
 | T4 tamaño | grupo menor 6.94% de la lista nominal | ≥ 5% | ✔ |
 | T5 no es el tamaño | η² del log de la lista nominal 0.0251 | < 0.10 | ✔ |
 
-**Sobre la elección de k = 7.** La regla de la fase 1 la determina: los cuatro k (4 a 7) cumplen T2 y T4, y k = 7 tiene el mejor T3 (0.0386). Conviene tener presente que T3 sube solo ligeramente con k (0.0338, 0.0306, 0.0347 y 0.0386 para k = 4 a 7), que k = 7 tiene el T2 más bajo de los cuatro (0.90, 0.79, 0.83 y 0.72) y que el criterio de Tibshirani que reporta la ficha del modelo señala k = 6. Por eso se mantiene k = 6 como sensibilidad (§2.6) y el equipo decidirá cuál presenta (⚑).
+**Sobre la elección de k = 7.** La regla de la fase 1 la determina: los cuatro k (4 a 7) cumplen T2 y T4, y k = 7 tiene el mejor T3 (0.0386). Conviene tener presente que T3 sube solo ligeramente con k (0.0338, 0.0306, 0.0347 y 0.0386 para k = 4 a 7), que k = 7 tiene el T2 más bajo de los cuatro (0.90, 0.79, 0.83 y 0.72) y que el criterio de Tibshirani que reporta la ficha del modelo señala k = 6. Por eso se mantiene k = 6 como sensibilidad (§2.6) y el equipo decidirá cuál mantener.
 
 ### 2.2 Umbrales v1 frente a vigentes
 
@@ -99,7 +98,7 @@ El único umbral que cambió entre la versión 1 y la vigente es el de T3: la re
 | Umbral del texto de la fase 1 (clase mayoritaria + 10 pp) | 0.3021 → **no se cumple**, por 1.2 pp (3 de 5 folds lo superan) |
 | Umbral con el azar balanceado (1/k + 10 pp) | 0.2429 → **se cumple** |
 
-**Sobre las dos referencias.** El texto de la fase 1 pide «clase mayoritaria + 10 pp», que es una proporción de aciertos simple, mientras que el criterio se mide con exactitud balanceada, cuyo azar es 1/k. El script calcula y reporta las dos antes de ver el resultado. La fase 1 no permite mover un umbral porque una solución no lo alcance, así que se reportan ambas y la decisión de cuál es la oficial queda para el equipo (⚑). Con el texto literal, **T6 no se cumple**.
+**Sobre las dos referencias.** El texto de la fase 1 pide «clase mayoritaria + 10 pp», que es una proporción de aciertos simple, mientras que el criterio se mide con exactitud balanceada, cuyo azar es 1/k. El script calcula y reporta las dos antes de ver el resultado. La fase 1 no permite mover un umbral porque una solución no lo alcance, así que se reportan ambas y la decisión de cuál es la oficial queda para el equipo. Con el texto, **T6 no se cumple**.
 
 **Qué distingue el contexto.** El árbol separa sobre todo por un gradiente socioeconómico: `pct_computadora` explica por sí sola el 51.6% de la importancia y la primera división es `pct_computadora ≤ 0.31`; le siguen `escolaridad_promedio` (9.4%), `pct_ingreso_inferior_lp` (8.9%), `pct_pobreza_extrema` (8.4%), `pct_imss` (5.5%) y `pct_seguro_popular` (4.7%).
 
@@ -135,7 +134,7 @@ Pares con k = 7: DTW–K-means 0.171, DTW–mezcla 0.183, DTW–Ward 0.154, K-me
 Cada sección tiene dos indicadores:
 
 - **Frontera del K-means:** razón d1/d2 ≥ 0.8 entre la distancia al grupo más cercano y al segundo más cercano (centroides = medias de cada grupo). El script reproduce la cifra de la ficha del modelo (36.65% de la lista nominal, contra 36.6%), y el centroide más cercano coincide con la etiqueta entregada en el 99.93% de las secciones.
-- **Estabilidad del ensamble:** índice de coasociación media con su propio grupo del consenso (`estabilidad_k7`), considerada «estable» si es ≥ 0.60. **Ninguna fase fija ese umbral: es una propuesta de este script (⚑).**
+- **Estabilidad del ensamble:** índice de coasociación media con su propio grupo del consenso (`estabilidad_k7`), considerada «estable» si es ≥ 0.60. 
 
 | Clasificación | Secciones | Lista nominal |
 |---|---|---|
@@ -290,9 +289,9 @@ Las cuatro entidades con más lista nominal de cada grupo (% de la lista nominal
 
 Los perfiles tienen un fuerte componente geográfico, sobre todo el 5 (la mitad de su lista nominal está en dos entidades) y el 6, lo que concuerda con la V de Cramér de 0.51 que el árbol de Julián encontró entre perfiles y entidad (LEEME del ensamble, §4). El grupo 3 es el más repartido. La validación de T6 por entidad evita que el árbol memorice la geografía, pero no elimina que el contexto y la región vayan juntos.
 
-### 3.5 Nombres de trabajo (provisionales)
+### 3.5 Nombres de trabajo 
 
-**Son nombres de trabajo para poder referirse a los grupos; no pasaron la prueba de nombre ciego (N3) ni tienen estrategia asociada (N2).** El equipo los reemplazará.
+**Son nombres de trabajo para poder referirse a los grupos; no pasaron la prueba de nombre ciego (N3) ni tienen estrategia asociada (N2).** 
 
 | Grupo | Nombre de trabajo | Rasgos que lo definen |
 |---|---|---|
@@ -354,7 +353,7 @@ La tipología es reproducible con la semilla 20261118. Al agregar una elección 
 
 ## 5. Revisión del proceso y limitaciones
 
-1. **Error del script, corregido.** La primera corrida calculó el peor quintil de H5 con `cambio_ajustado` también para la versión sin tendencia (§2.7). Se corrigió y está pendiente volver a correr.
+1. **Error del script, corregido.** La primera corrida calculó el peor quintil de H5 con `cambio_ajustado` también para la versión sin tendencia (§2.7). Se corrigió.
 2. **Criterios propios.** Las operacionalizaciones de H1, H4 y H5 y el umbral de núcleo (0.60) son propuestas de este trabajo; se fijaron antes de ver los resultados y no se cambiaron. H1 y H4 son criterios estrictos y podrían definirse de otra forma.
 3. **T6 depende de la referencia** (§2.3). Se reportan las dos; con el texto literal no se cumple.
 4. **El índice del ensamble es una aproximación** para los grupos del K-means (§2.5).

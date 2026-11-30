@@ -1,0 +1,46 @@
+|--- pct_computadora <= 0.31
+|   |--- pct_pobreza_extrema <= 10.14
+|   |   |--- pct_computadora <= 0.18
+|   |   |   |--- ocupantes_por_vivienda <= 3.49
+|   |   |   |   |--- class: 2
+|   |   |   |--- ocupantes_por_vivienda >  3.49
+|   |   |   |   |--- class: 1
+|   |   |--- pct_computadora >  0.18
+|   |   |   |--- pct_imss <= 0.30
+|   |   |   |   |--- class: 2
+|   |   |   |--- pct_imss >  0.30
+|   |   |   |   |--- class: 0
+|   |--- pct_pobreza_extrema >  10.14
+|   |   |--- tipo_rural <= 0.50
+|   |   |   |--- pct_nacio_otra_entidad <= 0.27
+|   |   |   |   |--- class: 6
+|   |   |   |--- pct_nacio_otra_entidad >  0.27
+|   |   |   |   |--- class: 1
+|   |   |--- tipo_rural >  0.50
+|   |   |   |--- pct_60_mas <= 0.08
+|   |   |   |   |--- class: 6
+|   |   |   |--- pct_60_mas >  0.08
+|   |   |   |   |--- class: 4
+|--- pct_computadora >  0.31
+|   |--- escolaridad_promedio <= 11.24
+|   |   |--- pct_seguro_popular <= 0.27
+|   |   |   |--- pct_ingreso_inferior_lp <= 24.87
+|   |   |   |   |--- class: 2
+|   |   |   |--- pct_ingreso_inferior_lp >  24.87
+|   |   |   |   |--- class: 5
+|   |   |--- pct_seguro_popular >  0.27
+|   |   |   |--- pct_automovil <= 0.40
+|   |   |   |   |--- class: 6
+|   |   |   |--- pct_automovil >  0.40
+|   |   |   |   |--- class: 2
+|   |--- escolaridad_promedio >  11.24
+|   |   |--- pct_ingreso_inferior_lp <= 24.87
+|   |   |   |--- pct_imss <= 0.58
+|   |   |   |   |--- class: 3
+|   |   |   |--- pct_imss >  0.58
+|   |   |   |   |--- class: 2
+|   |   |--- pct_ingreso_inferior_lp >  24.87
+|   |   |   |--- pct_automovil <= 0.75
+|   |   |   |   |--- class: 3
+|   |   |   |--- pct_automovil >  0.75
+|   |   |   |   |--- class: 3

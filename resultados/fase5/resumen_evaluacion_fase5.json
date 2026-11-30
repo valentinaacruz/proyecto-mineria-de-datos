@@ -1,0 +1,215 @@
+{
+  "tipologia_base": {
+    "modelo": "k_means_forma_sin_nivel",
+    "autor": "Leonardo Negrete Mancera",
+    "k_elegido": 7,
+    "k_sensibilidad": 6,
+    "T1_silueta": 0.1737,
+    "T1_p95_nulo": 0.1386,
+    "T2_ARI_medio": 0.7225,
+    "T4_min_pct_LN": 6.94,
+    "T5_eta2_logLN": 0.0251,
+    "T3_R2_medio": 0.0386
+  },
+  "robustez": {
+    "umbral_estable_ensamble": 0.6,
+    "razon_frontera_kmeans": 0.8,
+    "pct_secciones": {
+      "Núcleo": 52.11,
+      "Estable solo en el ensamble": 23.57,
+      "Frontera": 14.26,
+      "Estable solo en K-means": 10.07
+    },
+    "pct_LN": {
+      "Estable solo en K-means": 9.89,
+      "Estable solo en el ensamble": 23.79,
+      "Frontera": 12.86,
+      "Núcleo": 53.45
+    },
+    "sensibilidad_umbral_ensamble": {
+      "0.50": {
+        "pct_secciones": 92.93,
+        "pct_LN": 93.95
+      },
+      "0.60": {
+        "pct_secciones": 75.67,
+        "pct_LN": 77.25
+      },
+      "0.70": {
+        "pct_secciones": 44.09,
+        "pct_LN": 46.94
+      }
+    },
+    "pct_LN_frontera_kmeans": 36.65,
+    "pct_LN_frontera_kmeans_ficha": 36.6,
+    "acuerdo_centroide_mas_cercano_vs_etiqueta": 0.99934
+  },
+  "T6": {
+    "n_variables_contexto": 36,
+    "variables": [
+      "escolaridad_promedio",
+      "pct_analfabeta",
+      "pct_sin_escolaridad",
+      "pct_lengua_indigena",
+      "pct_nacio_otra_entidad",
+      "pct_otra_entidad_2015",
+      "pct_sin_derechohabiencia",
+      "pct_imss",
+      "pct_seguro_popular",
+      "pct_piso_tierra",
+      "pct_sin_drenaje",
+      "pct_agua_fuera",
+      "pct_sin_electricidad",
+      "pct_refrigerador",
+      "pct_lavadora",
+      "pct_internet",
+      "pct_computadora",
+      "pct_celular",
+      "pct_automovil",
+      "pct_un_dormitorio",
+      "ocupantes_por_vivienda",
+      "tasa_pea",
+      "pct_desocupada",
+      "pct_60_mas",
+      "pct_0_14",
+      "pct_jefatura_femenina",
+      "pct_afro",
+      "pct_discapacidad",
+      "log_poblacion",
+      "pct_pobreza_extrema",
+      "pct_ingreso_inferior_lp",
+      "log_LN_2024",
+      "crecimiento_LN_anual_pct",
+      "tipo_mixta",
+      "tipo_rural",
+      "tipo_urbana"
+    ],
+    "parametros_arbol": {
+      "max_depth": 4,
+      "min_samples_leaf": 200,
+      "class_weight": "balanced",
+      "random_state": 20261118
+    },
+    "validacion": "GroupKFold(5) agrupado por entidad",
+    "exactitud_balanceada_cv": 0.2897,
+    "exactitud_balanceada_por_fold": [
+      0.2844,
+      0.3031,
+      0.2312,
+      0.3242,
+      0.3056
+    ],
+    "desviacion_entre_folds": 0.0319,
+    "clase_mayoritaria": 0.2021,
+    "azar_balanceado_1_sobre_k": 0.1429,
+    "umbral_T6_texto_fase1_mayoritaria_mas_10pp": 0.3021,
+    "T6_cumple_texto_fase1": false,
+    "umbral_T6_balanceado_1_sobre_k_mas_10pp": 0.2429,
+    "T6_cumple_balanceado": true,
+    "top_variables": {
+      "pct_computadora": 0.5158,
+      "escolaridad_promedio": 0.0944,
+      "pct_ingreso_inferior_lp": 0.0885,
+      "pct_pobreza_extrema": 0.0842,
+      "pct_imss": 0.0552,
+      "pct_seguro_popular": 0.0473,
+      "pct_automovil": 0.0384,
+      "ocupantes_por_vivienda": 0.0303,
+      "pct_60_mas": 0.0198,
+      "tipo_rural": 0.0169
+    },
+    "recall_por_grupo_fuera_de_muestra": {
+      "grupo_0": 0.253,
+      "grupo_1": 0.451,
+      "grupo_2": 0.096,
+      "grupo_3": 0.429,
+      "grupo_4": 0.247,
+      "grupo_5": 0.305,
+      "grupo_6": 0.242
+    }
+  },
+  "sensibilidad_sin_imputar": {
+    "k7": {
+      "k": 7,
+      "n_init": 50,
+      "secciones_totales": 60934,
+      "secciones_sin_imputar": 53050,
+      "secciones_con_imputacion": 7884,
+      "ARI_entrega_vs_refit_completo": 1.0,
+      "ARI_entrega_vs_refit_sin_imputar": 0.9554,
+      "ARI_piso_de_ruido_dos_semillas_sin_imputar": 0.982,
+      "desplazamiento_maximo_centroide_DE": 0.0934
+    },
+    "k6": {
+      "k": 6,
+      "n_init": 50,
+      "secciones_totales": 60934,
+      "secciones_sin_imputar": 53050,
+      "secciones_con_imputacion": 7884,
+      "ARI_entrega_vs_refit_completo": 1.0,
+      "ARI_entrega_vs_refit_sin_imputar": 0.9573,
+      "ARI_piso_de_ruido_dos_semillas_sin_imputar": 0.9908,
+      "desplazamiento_maximo_centroide_DE": 0.071
+    }
+  },
+  "hipotesis": {
+    "operacionalizacion (propuesta)": {
+      "grupo_estable": "Jaccard medio >= 0.75",
+      "H1": "estable, mediana de nivel >= P75 y mediana de volatilidad <= mediana",
+      "H4": "estable, mediana de nivel <= P25 y |media de tendencia| <= 0.25 DE",
+      "H5": "IC95 de la media < 0 y sobrerrepresentación en el peor quintil >= 1.5"
+    },
+    "H1_se_sostiene": false,
+    "H1_grupos": [],
+    "H4_se_sostiene": false,
+    "H4_grupos": [],
+    "H5_se_sostiene_cambio_ajustado": true,
+    "H5_grupos_cambio_ajustado": [
+      0,
+      1,
+      2
+    ],
+    "H5_se_sostiene_sin_tendencia": true,
+    "H5_grupos_sin_tendencia": [
+      1,
+      2
+    ],
+    "H5_secciones_evaluadas": 53050,
+    "H5_correlacion_cambio_vs_tendencia": 0.873,
+    "nota_H5": "cambio_ajustado correlaciona con la tendencia (fase 3, §3.1) y la tendencia entra al agrupamiento: la versión sin_tendencia es la que prueba si el deterioro se concentra más allá de lo que la tendencia ya implica."
+  },
+  "T7_por_k": {
+    "4": {
+      "ARI_medio": 0.294,
+      "ARI_minimo": 0.2509,
+      "ARI_maximo": 0.3679,
+      "pct_pares_menor_0_3": 66.7
+    },
+    "5": {
+      "ARI_medio": 0.2696,
+      "ARI_minimo": 0.1759,
+      "ARI_maximo": 0.3912,
+      "pct_pares_menor_0_3": 66.7
+    },
+    "6": {
+      "ARI_medio": 0.2689,
+      "ARI_minimo": 0.1816,
+      "ARI_maximo": 0.4127,
+      "pct_pares_menor_0_3": 66.7
+    },
+    "7": {
+      "ARI_medio": 0.2341,
+      "ARI_minimo": 0.154,
+      "ARI_maximo": 0.346,
+      "pct_pares_menor_0_3": 66.7
+    }
+  },
+  "umbrales_v1_vs_vigentes_resumen": {
+    "modelos_y_k": 20,
+    "T3_distinto_entre_v1_y_v3": 2,
+    "cumplen_todo_v1": 0,
+    "cumplen_todo_vigentes": 0,
+    "T3_recalculado_no_coincide_con_metricas": 0
+  },
+  "prueba": false
+}

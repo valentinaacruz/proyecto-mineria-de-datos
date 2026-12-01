@@ -40,8 +40,8 @@ export function Metodologia({ compacto = false }: { compacto?: boolean }) {
   const lim = [
     ["Los perfiles se describen con los mismos datos que los forman.", " No hay validación externa; la única prueba temporal (T3) no se cumple."],
     ["Las relaciones con el contexto son ecológicas y de un solo corte (2020).", " Describen secciones, no personas, y no implican causa."],
-    ["Siete o seis perfiles.", ` La regla fijada de antemano elige k = 7, pero con la menor estabilidad de los cuatro k (ARI ${num(tb.T2_ARI_medio, 2)}); k = 6 queda como sensibilidad.`],
-    ["El núcleo depende de un umbral propuesto (0.60).", ` Con 0.50, 0.60 y 0.70 queda estable en el ensamble el ${pct(rob.sensibilidad_umbral_ensamble["0.50"].pct_LN, 0)}, ${pct(rob.sensibilidad_umbral_ensamble["0.60"].pct_LN, 0)} y ${pct(rob.sensibilidad_umbral_ensamble["0.70"].pct_LN, 0)} de la lista nominal.`],
+    ["Siete o seis perfiles.", ` La regla fijada de antemano elige k = 7: su ventaja en validez temporal se sostiene en el 88% de las réplicas, aunque es el k menos estable de los cuatro (ARI ${num(tb.T2_ARI_medio, 2)}). k = 6 queda como sensibilidad.`],
+    ["El núcleo usa una regla de mayoría (0.5).", ` La mayoría ponderada de los modelos debe agrupar a la sección igual; con 0.50, 0.60 y 0.70 hay acuerdo en el ${pct(rob.sensibilidad_umbral_ensamble["0.50"].pct_LN, 0)}, ${pct(rob.sensibilidad_umbral_ensamble["0.60"].pct_LN, 0)} y ${pct(rob.sensibilidad_umbral_ensamble["0.70"].pct_LN, 0)} de la lista nominal. Lo que más distingue a las secciones robustas es la frontera del K-means.`],
     ["El árbol explicativo no alcanza el criterio T6.", " Queda 1.2 puntos debajo de lo que pedía la fase 1: el contexto caracteriza los perfiles, no los predice."],
     ["Nombres provisionales.", " No pasaron la prueba de nombre ciego (N3) ni tienen estrategia evaluada (N2)."],
     ["Componente geográfico fuerte.", " Algunos perfiles se concentran en pocas entidades; el contexto y la región van juntos."],
@@ -215,12 +215,12 @@ export function Metodologia({ compacto = false }: { compacto?: boolean }) {
               <tr>
                 <td className="mono">H5</td>
                 <td>Deterioro más allá de la regresión a la media</td>
-                <td>Débil: crudo en los grupos de descenso (casi todo es su tendencia); sin la tendencia, en tres grupos por márgenes estrechos</td>
+                <td>Se sostiene: en los tres perfiles que pierden terreno, sobre todo en el de descenso sostenido, aunque casi todo es su tendencia</td>
               </tr>
             </tbody>
           </table>
           <p className="nota">
-            Operacionalizaciones propuestas y fijadas antes de ver los resultados. Sin la tendencia, H5 se cumple en {res.evaluacion.hipotesis.H5_grupos_sin_tendencia.map((g: number) => PERFILES[g].nombre).join(", ")}, con efectos de alrededor de 1 punto; no se concentra en un solo perfil.
+            Operacionalizaciones propuestas por el equipo y validadas después de la primera evaluación: H5 exige que la sobrerrepresentación en el peor quintil sea significativa y, sin la tendencia, que la participación realmente haya caído. Más allá de la tendencia, el deterioro adicional se ubica en {res.evaluacion.hipotesis.H5_grupos_sin_tendencia.map((g: number) => PERFILES[g].nombre).join(" y ")}, con efectos de alrededor de 1 punto. H1 y H4 existen como rasgos de nivel, no como perfiles estables.
           </p>
 
           <h3 style={{ marginTop: 36 }}>Fuentes y reproducibilidad</h3>

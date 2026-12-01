@@ -85,7 +85,7 @@ export const PERFILES: Perfil[] = [
     familia: "sube",
     rasgo: "Tendencia +1.85 · volatilidad 7.5",
     descripcion:
-      "Sube con altibajos hasta un pico de +9.3 en 2021 y regresa a +1.1 en 2024. Más rural y con más pobreza. Es el perfil menos robusto: solo 27.8% de su lista nominal es núcleo.",
+      "Sube con altibajos hasta un pico de +9.3 en 2021 y regresa a +1.1 en 2024. Más rural y con más pobreza. Es el perfil menos robusto: solo 42.3% de su lista nominal es núcleo.",
   },
   {
     id: 5,
@@ -108,6 +108,34 @@ export const PERFILES: Perfil[] = [
       "El mayor ascenso: de −7.3 en 2009 a +16.2 en 2021 y +8.5 en 2024. Tiene la mayor pobreza extrema (19.5%) y la mayor proporción de población de lengua indígena; se concentra en Chiapas, Michoacán, Puebla y Guerrero.",
   },
 ];
+
+/**
+ * Estrategia propuesta por perfil (criterio N2), tal como está en el reporte final, §7.2.
+ * Cada una combina tres componentes derivados de las variables de forma y de contexto con reglas fijas:
+ *   objetivo  tendencia z ≤ −0.5 → frenar la caída; vaivén z ≥ 0.5 → activar en intermedias; tendencia z ≥ 0.5 → consolidar el alza
+ *   foco      brecha con |z| ≥ 0.75: género + → hombres; género − → mujeres; joven + → jóvenes como multiplicadores
+ *   canal     ≥ 60% urbano y ≥ 33% de viviendas con computadora → digital (perfiles 0, 3 y 5);
+ *             < 33% con computadora → presencial (1, 4 y 6); cualquier otro caso → mixto (2: 58% urbano, 35% con computadora);
+ *             además, ≥ 15% de población de lengua indígena → materiales en lenguas indígenas (6)
+ * Dos perfiles comparten estrategia solo si coinciden en los tres; con esta definición ninguno coincide.
+ * Son propuestas sin evaluar.
+ */
+export interface Estrategia {
+  objetivo: string;
+  foco: string;
+  canal: string;
+  mensaje: string;
+  prioridad: string;
+}
+export const ESTRATEGIAS: Record<number, Estrategia> = {
+  0: { objetivo: "frenar la caída", foco: "sin foco específico", canal: "digital y medios urbanos", mensaje: "Qué se decide en una intermedia y por qué importa en lo local.", prioridad: "prioridad alta" },
+  1: { objetivo: "frenar la caída", foco: "hombres", canal: "presencial y comunitario", mensaje: "Invitación a votar dirigida a los hombres.", prioridad: "sostener" },
+  2: { objetivo: "frenar la caída", foco: "jóvenes como multiplicadores", canal: "mixto", mensaje: "Jóvenes que ya votan invitan a sus familias.", prioridad: "sostener" },
+  3: { objetivo: "activar en intermedias", foco: "mujeres", canal: "digital y medios urbanos", mensaje: "Recordatorios y qué se elige en 2027, dirigidos a las mujeres.", prioridad: "prioridad alta" },
+  4: { objetivo: "consolidar el alza", foco: "sin foco específico", canal: "presencial y comunitario", mensaje: "Recordatorios y logística cercana para repetir la participación de 2021.", prioridad: "sostener" },
+  5: { objetivo: "activar en intermedias", foco: "sin foco específico", canal: "digital y medios urbanos", mensaje: "Recordatorios y qué se elige en 2027.", prioridad: "prioridad alta" },
+  6: { objetivo: "consolidar el alza", foco: "jóvenes como multiplicadores", canal: "presencial y en lenguas indígenas", mensaje: "Materiales en lenguas indígenas y jóvenes como promotores.", prioridad: "sostener" },
+};
 
 /** Orden de lectura: por familia (pierden terreno → presidenciales urbanos → en alza). */
 export const ORDEN = [0, 2, 1, 3, 5, 4, 6];

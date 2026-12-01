@@ -373,8 +373,9 @@ def evaluar_hipotesis(T, df, part, y, k) -> tuple[dict, pd.DataFrame]:
     resid = cambio - (b0 + b1 * tend)
     rng = np.random.default_rng(SEMILLA)
     mun = T["mun_ine"].to_numpy()[obs]
-    quintil = cambio <= np.percentile(cambio, 20)
+    
     for nombre, v in (("cambio_ajustado", cambio), ("residuo_sin_tendencia", resid)):
+        quintil = v <= np.percentile(v, 20)
         punto = np.array([np.average(v[yo == g], weights=lo[yo == g]) for g in range(k)])
         bt = medias_boot(v, yo, lo, mun, k, N_BOOT, rng)
         lo_ci, hi_ci = np.nanpercentile(bt, [2.5, 97.5], axis=0)
@@ -389,6 +390,8 @@ def evaluar_hipotesis(T, df, part, y, k) -> tuple[dict, pd.DataFrame]:
                                            "H1": "estable, mediana de nivel >= P75 y mediana de volatilidad <= mediana",
                                            "H4": f"estable, mediana de nivel <= P25 y |media de tendencia| <= {H4_TENDENCIA_MAX_DE} DE",
                                            "H5": f"IC95 de la media < 0 y sobrerrepresentación en el peor quintil >= {H5_SOBRERREPRESENTACION}"},
+        "umbrales_H1_H4": {"nivel_P25": round(float(p25), 3), "nivel_P75": round(float(p75), 3), "volatilidad_mediana": round(mediana_vol, 3),
+                   "tendencia_DE": round(sd_tend, 3), "H4_tendencia_maxima_abs": round(H4_TENDENCIA_MAX_DE * sd_tend, 3)},
         "H1_se_sostiene": bool(tab["H1_candidato"].any()), "H1_grupos": tab.loc[tab["H1_candidato"], "grupo"].tolist(),
         "H4_se_sostiene": bool(tab["H4_candidato"].any()), "H4_grupos": tab.loc[tab["H4_candidato"], "grupo"].tolist(),
         "H5_se_sostiene_cambio_ajustado": bool(tab["H5_candidato_cambio_ajustado"].any()),

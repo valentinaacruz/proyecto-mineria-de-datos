@@ -159,6 +159,13 @@
       "H4": "estable, mediana de nivel <= P25 y |media de tendencia| <= 0.25 DE",
       "H5": "IC95 de la media < 0 y sobrerrepresentación en el peor quintil >= 1.5"
     },
+    "umbrales_H1_H4": {
+      "nivel_P25": -4.582,
+      "nivel_P75": 7.262,
+      "volatilidad_mediana": 4.274,
+      "tendencia_DE": 2.028,
+      "H4_tendencia_maxima_abs": 0.507
+    },
     "H1_se_sostiene": false,
     "H1_grupos": [],
     "H4_se_sostiene": false,
@@ -171,8 +178,9 @@
     ],
     "H5_se_sostiene_sin_tendencia": true,
     "H5_grupos_sin_tendencia": [
-      1,
-      2
+      2,
+      4,
+      6
     ],
     "H5_secciones_evaluadas": 53050,
     "H5_correlacion_cambio_vs_tendencia": 0.873,

@@ -1,0 +1,77 @@
+{
+ "nombre": "ensamble",
+ "autor": "Leonardo Negrete Mancera",
+ "algoritmo": "coasociación ponderada (Fred y Jain, 2005) sobre la muestra fija, enlace promedio (scipy) y extensión por tablas de contingencia",
+ "miembros": [
+  {
+   "modelo": "k_means_dtw",
+   "k": 4,
+   "peso": 0.3333
+  },
+  {
+   "modelo": "k_means_forma_sin_nivel",
+   "k": 4,
+   "peso": 0.0833
+  },
+  {
+   "modelo": "k_means_forma_sin_nivel",
+   "k": 5,
+   "peso": 0.0833
+  },
+  {
+   "modelo": "k_means_forma_sin_nivel",
+   "k": 6,
+   "peso": 0.0833
+  },
+  {
+   "modelo": "k_means_forma_sin_nivel",
+   "k": 7,
+   "peso": 0.0833
+  },
+  {
+   "modelo": "mezcla_gaussiana_forma",
+   "k": 5,
+   "peso": 0.1667
+  },
+  {
+   "modelo": "mezcla_gaussiana_forma",
+   "k": 6,
+   "peso": 0.1667
+  }
+ ],
+ "peso": "igual por modelo, repartido entre sus particiones seleccionadas",
+ "n_muestra": 8000,
+ "n_replicas": 20,
+ "n_nulos_T1": 20,
+ "semilla": 20261118,
+ "k_elegido": null,
+ "nota_k": "ningún k cumple T2 y T4: el consenso no tiene k elegido (se reporta igual)",
+ "k_validos_T2_T4": [],
+ "onehot": {
+  "regla": "fijada antes de ver su T2: si cumple T2 y T4 en algún k, pasa a ser el principal",
+  "k_validos_T2_T4": [],
+  "k_elegido": null
+ },
+ "segundos": 125.1,
+ "evaluacion": {
+  "T1": "silueta en forma vs p95 de K-means en los 20 nulos de forma",
+  "T2": "consenso en cada réplica (boot_k*_r* de los miembros) vs principal; ARI medio",
+  "T3": "consenso de ventana_k*; η² de r_2021 y r_2024 observados vs azar y regiones",
+  "T4_T5": "directos"
+ },
+ "notas": [
+  "Miembros: las particiones que cumplen T2 y T4 en la evaluación común (7): k_means_dtw k=4 (peso 0.333); k_means_forma_sin_nivel k=4 (peso 0.083); k_means_forma_sin_nivel k=5 (peso 0.083); k_means_forma_sin_nivel k=6 (peso 0.083); k_means_forma_sin_nivel k=7 (peso 0.083); mezcla_gaussiana_forma k=5 (peso 0.167); mezcla_gaussiana_forma k=6 (peso 0.167). Peso igual por modelo; no se pondera por T3. Ward queda fuera porque no cumple T2 en ninguna k.",
+  "k=7 solo tiene 1 modelo con partición en esa k (k_means_forma_sin_nivel): el corte en 7 de la matriz común es más fino que casi todos los miembros y se reporta solo con esa advertencia.",
+  "Los cuatro modelos concuerdan poco entre sí (ARI de 0.15 a 0.41 en la misma k). El consenso es difuso: estabilidad media ponderada por LN de 0.52 a 0.68 y entre 6% y 46% de la LN con estabilidad < 0.5. Es un resultado honesto, coherente con el riesgo R1 (continuo): los perfiles se presentan como núcleos con frontera (indice_estabilidad.csv.gz) y las conclusiones se apoyan en las variables de forma (T7 < 0.3).",
+  "ARI del consenso contra sus miembros: de 0.24 a 0.62 (concordancia_miembros.csv); el más alto es k_means_dtw en k=4 (0.62). Un modelo con una sola partición seleccionada aporta bloques nítidos con todo su peso (1/3) y marca el corte en su k; con dos modelos (dejar_uno_fuera.csv) el corte en esa k reproduce casi esa partición.",
+  "T4: en cada k el enlace promedio deja un grupo residual chico (k=4: 3.5% de la LN, 2,324 secciones, k=5: 2.7% de la LN, 1,672 secciones, k=6: 2.7% de la LN, 1,663 secciones, k=7: 2.5% de la LN, 1,509 secciones); por eso ningún k cumple T4. El consenso por one-hot sí cumple T4 en todos los k (8.9% como mínimo) con ARI de 0.52 a 0.69 contra el principal: el fallo de T4 depende del método de corte.",
+  "Consenso one-hot evaluado con T1-T5 (verificacion_onehot.csv, particiones_onehot.csv.gz). Regla fijada antes de ver su T2: si cumple T2 y T4 en algún k, pasa a ser el principal del ensamble. T2 del one-hot: k=4: 0.539, k=5: 0.497, k=6: 0.528, k=7: 0.529. No cumple T2 y T4 en ningún k: el ensamble queda como capa de robustez y no como tipología.",
+  "T2 del consenso: k=4: 0.599, k=5: 0.473, k=6: 0.531, k=7: 0.543 (umbral 0.6). Es la misma prueba que la de los miembros; no se redondea a favor del umbral.",
+  "La mezcla gaussiana y Ward usan la entrada forma (incluye el nivel), así que el consenso hereda algo de agrupar por nivel; K-means sin nivel y DTW no lo usan. El T1 de la mezcla gaussiana es débil (solo cumple en k=6, por 0.003).",
+  "T1 del consenso: silueta en forma contra el p95 de K-means en los nulos de forma (la referencia más exigente; se anotan los p95 de GMM y Ward). No es el mismo T1 de los miembros, que se mide en su propio espacio.",
+  "T2 del consenso: el mismo consenso en cada réplica (columnas boot de los miembros) contra el principal; es comparable con el T2 de los miembros. T3 usa ventana_k* y solo sirve para elegir k dentro del ensamble.",
+  "Enlace promedio sobre 1 − coasociación: puede dejar grupos pequeños; verificacion_onehot.csv da el T4 de un consenso alternativo que no tiene esa tendencia.",
+  "La coasociación se redondea a 10 decimales antes del enlace para que los empates se rompan igual en cualquier máquina.",
+  "ARI contra el ensamble por bagging de Julián (rama feat/ensamble_v1_julian): k=4: 0.57, k=5: 0.61, k=6: 0.47, k=7: 0.57 (comparacion_bagging.csv)."
+ ]
+}

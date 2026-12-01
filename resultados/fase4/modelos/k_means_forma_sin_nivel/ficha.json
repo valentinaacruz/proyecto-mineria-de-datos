@@ -1,0 +1,21 @@
+{
+ "nombre": "k_means_forma_sin_nivel",
+ "autor": "Leonardo Negrete Mancera",
+ "algoritmo": "K-means (Lloyd, k-means++) con sklearn",
+ "entrada": "forma_sin_nivel",
+ "parametros": {
+  "init": "k-means++",
+  "n_init": 50,
+  "max_iter": 500,
+  "tol": 0.0001,
+  "algorithm": "lloyd",
+  "submuestra": null,
+  "regla_n_init": "menor n_init de (1, 5, 10, 20, 50) con ARI mínimo entre 20 semillas >= 0.95 en todos los k (estabilidad_inicializacion.csv); si ninguno, el mayor"
+ },
+ "semilla": 20261118,
+ "k_elegido": 7,
+ "nota_k": "regla de la fase 1: cumple T2 y T4, mejor T3",
+ "segundos": 256.0,
+ "n_replicas": 20,
+ "notas": "K-means (Lloyd, k-means++) con sklearn sobre forma_sin_nivel (5 variables z, sin el nivel), ajustado con las 60,934 secciones, sin submuestra. n_init=50: menor candidato con ARI mínimo >= 0.95 entre 20 semillas en todos los k (estabilidad_inicializacion.csv; ese ARI no es el T2 del contrato). Silueta real vs p95 del nulo (T1): k=4: 0.211 vs 0.149, k=5: 0.183 vs 0.145, k=6: 0.172 vs 0.142, k=7: 0.174 vs 0.139. T2 (ARI bootstrap por municipios): k=4: 0.90, k=5: 0.79, k=6: 0.83, k=7: 0.72. T4 (grupo más chico, % LN): k=4: 16.3%, k=5: 10.9%, k=6: 8.9%, k=7: 6.9%. k elegido: 7. T3 (R² medio 2021 y 2024): k=4: 0.034, k=5: 0.031, k=6: 0.035, k=7: 0.039. Advertencia: T3 favorece a los modelos que agrupan por nivel (fase 3, §7.6); este modelo no usa el nivel, así que un T3 bajo no lo hace peor, y T3 solo sirve para elegir k dentro del modelo. [Diagnósticos] Gap frente a los nulos de T1 (apoyo, no elige k): k=4: 0.077, k=5: 0.088, k=6: 0.100, k=7: 0.102; el criterio de Tibshirani (menor k con gap_k >= gap_k+1 − s_k+1) señala k=6. % de la lista nominal 2024 en frontera (razón d1/d2 >= 0.8, descriptivo): k=4: 29.7%, k=5: 32.9%, k=6: 36.0%, k=7: 36.6%. Detalle por grupo en nucleo_frontera_resumen.csv."
+}

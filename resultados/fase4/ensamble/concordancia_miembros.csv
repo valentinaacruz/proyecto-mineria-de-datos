@@ -1,0 +1,17 @@
+k_consenso,modelo,es_miembro_en_esta_k,es_miembro_en_alguna_k,ARI_misma_k,k_elegido_modelo,ARI_k_elegido_modelo
+4,k_means_dtw,True,True,0.622,4.0,0.622
+4,k_means_forma_sin_nivel,True,True,0.517,7.0,0.279
+4,mezcla_gaussiana_forma,False,True,0.425,6.0,0.344
+4,ward_forma,False,False,0.34,,
+5,k_means_dtw,False,True,0.35,4.0,0.494
+5,k_means_forma_sin_nivel,True,True,0.5,7.0,0.342
+5,mezcla_gaussiana_forma,True,True,0.527,6.0,0.445
+5,ward_forma,False,False,0.282,,
+6,k_means_dtw,False,True,0.263,4.0,0.66
+6,k_means_forma_sin_nivel,True,True,0.337,7.0,0.311
+6,mezcla_gaussiana_forma,True,True,0.4,6.0,0.4
+6,ward_forma,False,False,0.265,,
+7,k_means_dtw,False,True,0.238,4.0,0.557
+7,k_means_forma_sin_nivel,True,True,0.406,7.0,0.406
+7,mezcla_gaussiana_forma,False,True,0.369,6.0,0.446
+7,ward_forma,False,False,0.243,,

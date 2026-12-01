@@ -1,0 +1,17 @@
+modelo,entrada,k,T2_ARI_medio,T4_min_pct_LN,seleccionada,peso
+k_means_dtw,trayectoria_centrada,4,0.6652,9.48,True,0.3333
+k_means_dtw,trayectoria_centrada,5,0.5408,7.78,False,0.0
+k_means_dtw,trayectoria_centrada,6,0.572,6.18,False,0.0
+k_means_dtw,trayectoria_centrada,7,0.4522,5.34,False,0.0
+k_means_forma_sin_nivel,forma_sin_nivel,4,0.8963,16.27,True,0.0833
+k_means_forma_sin_nivel,forma_sin_nivel,5,0.7905,10.86,True,0.0833
+k_means_forma_sin_nivel,forma_sin_nivel,6,0.8305,8.94,True,0.0833
+k_means_forma_sin_nivel,forma_sin_nivel,7,0.7225,6.94,True,0.0833
+mezcla_gaussiana_forma,forma,4,0.5889,17.12,False,0.0
+mezcla_gaussiana_forma,forma,5,0.6595,11.93,True,0.1667
+mezcla_gaussiana_forma,forma,6,0.6031,9.68,True,0.1667
+mezcla_gaussiana_forma,forma,7,0.4797,4.87,False,0.0
+ward_forma,forma,4,0.2187,13.47,False,0.0
+ward_forma,forma,5,0.2458,8.06,False,0.0
+ward_forma,forma,6,0.2553,3.76,False,0.0
+ward_forma,forma,7,0.258,3.76,False,0.0

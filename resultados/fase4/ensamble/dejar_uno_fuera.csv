@@ -1,0 +1,13 @@
+modelo_fuera,k,ARI_vs_principal,T4_min_pct_LN
+k_means_dtw,4,0.5567,14.78
+k_means_dtw,5,0.6387,9.45
+k_means_dtw,6,0.44,9.39
+k_means_dtw,7,0.5332,0.4
+k_means_forma_sin_nivel,4,0.6218,9.48
+k_means_forma_sin_nivel,5,0.4948,0.51
+k_means_forma_sin_nivel,6,0.6972,0.51
+k_means_forma_sin_nivel,7,0.6157,0.51
+mezcla_gaussiana_forma,4,0.6218,9.48
+mezcla_gaussiana_forma,5,0.5079,3.46
+mezcla_gaussiana_forma,6,0.617,3.46
+mezcla_gaussiana_forma,7,0.6355,0.13

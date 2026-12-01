@@ -52,7 +52,11 @@ FORMA_COLS = ["nivel", "tendencia", "vaiven", "volatilidad", "brecha_joven", "br
 CONTEXTO_EXTRA = ["pct_pobreza_extrema", "pct_ingreso_inferior_lp", "log_LN_2024", "crecimiento_LN_anual_pct"]
 
 # --- Robustez (capa del ensamble + frontera del K-means). Ninguna fase fija el umbral de núcleo (propuesta).
-UMBRAL_NUCLEO = 0.60                           # estabilidad del ensamble >= 0.60 -> estable en el ensamble
+# Umbral de acuerdo del ensamble = regla de mayoría: con un índice >= 0.5, la mayoría ponderada de las particiones agrupa a
+# la sección con su grupo. Sustituye al 0.60 de la primera versión, que no tenía justificación: la distribución del índice
+# no tiene un valle, la coasociación al azar es 0.24 y el núcleo conserva su perfil en las réplicas bootstrap igual con 0.5
+# (91.5%) que con 0.60 (91.9%). Validación del equipo; la cifra con 0.60 se sigue reportando en la sensibilidad.
+UMBRAL_NUCLEO = 0.50                           # estabilidad del ensamble >= 0.5 -> acuerdo mayoritario entre algoritmos
 UMBRALES_NUCLEO = (0.50, 0.60, 0.70)           # sensibilidad que se reporta
 RAZON_FRONTERA = 0.8                           # d1/d2 >= 0.8 -> frontera del K-means (ficha de k_means_forma_sin_nivel)
 FRONTERA_FICHA = {6: 36.0, 7: 36.6}            # % de la lista nominal en frontera que reporta esa ficha (verificación)
@@ -64,7 +68,11 @@ MARGEN_T6 = 0.10                               # +10 pp sobre la referencia (fas
 N_BOOT = 100 if PRUEBA else 1000               # remuestreos de municipios para los intervalos de H5
 JACCARD_ESTABLE = 0.75                         # un grupo es «estable» si su Jaccard medio en las réplicas >= 0.75 (Hennig)
 H4_TENDENCIA_MAX_DE = 0.25                     # H4 «sin tendencia»: |media| <= 0.25 desviaciones estándar de la tendencia
-H5_SOBRERREPRESENTACION = 1.5                  # H5: peso del grupo en el peor quintil / su peso en la lista nominal
+# H5: un grupo cumple si el IC95 de su media es < 0 y el IC95 de su sobrerrepresentación en el peor quintil (peso del grupo
+# en el peor quintil / su peso en la lista nominal) queda sobre 1. En la versión sin tendencia se exige además una caída
+# real (IC95 del cambio ajustado < 0). Sustituye al umbral fijo de 1.5 de la primera versión, que no tenía referencia,
+# no medía la incertidumbre y separaba grupos cuyos intervalos se traslapan. El resultado con 1.5 se sigue reportando.
+H5_SOBRERREPRESENTACION_ORIGINAL = 1.5
 
 
 # ---------------------------------------------------------------- Utilidades
@@ -337,16 +345,27 @@ def estabilidad_por_grupo(part: pd.DataFrame, y: np.ndarray, k: int) -> np.ndarr
     return np.mean(jac, axis=0)
 
 
-def medias_boot(v, g, ln, mun, k, n_boot, rng) -> np.ndarray:
-    """Media ponderada por grupo en cada remuestreo de municipios (respeta la dependencia espacial, como T2)."""
+def boot_h5(v, g, ln, mun, k, n_boot, rng) -> tuple[np.ndarray, np.ndarray]:
+    """Por remuestreo de municipios (respeta la dependencia espacial, como T2): media ponderada por grupo y
+    sobrerrepresentación de cada grupo en el peor quintil de v. El quintil se recalcula en cada réplica con los pesos de
+    multiplicidad de las secciones. Usa un solo sorteo por réplica, así que las medias no cambian respecto a la versión
+    que solo calculaba medias."""
     _, mid = np.unique(mun, return_inverse=True)
     M = int(mid.max()) + 1
-    out = np.empty((n_boot, k))
+    orden = np.argsort(v, kind="stable")
+    medias, sobre = np.empty((n_boot, k)), np.empty((n_boot, k))
     for i in range(n_boot):
-        w = np.bincount(rng.integers(0, M, M), minlength=M)[mid] * ln
+        mult = np.bincount(rng.integers(0, M, M), minlength=M)[mid]
+        w = mult * ln
+        acum = np.cumsum(mult[orden])
+        corte = v[orden][np.searchsorted(acum, 0.2 * acum[-1])]
+        q = v <= corte
         with np.errstate(invalid="ignore", divide="ignore"):
-            out[i] = np.bincount(g, weights=w * v, minlength=k) / np.bincount(g, weights=w, minlength=k)
-    return out
+            peso = np.bincount(g, weights=w, minlength=k)
+            medias[i] = np.bincount(g, weights=w * v, minlength=k) / peso
+            peso_q = np.bincount(g[q], weights=w[q], minlength=k)
+            sobre[i] = (peso_q / peso_q.sum()) / (peso / peso.sum())
+    return medias, sobre
 
 
 def evaluar_hipotesis(T, df, part, y, k) -> tuple[dict, pd.DataFrame]:
@@ -374,22 +393,34 @@ def evaluar_hipotesis(T, df, part, y, k) -> tuple[dict, pd.DataFrame]:
     rng = np.random.default_rng(SEMILLA)
     mun = T["mun_ine"].to_numpy()[obs]
     
+    caida_real = None
     for nombre, v in (("cambio_ajustado", cambio), ("residuo_sin_tendencia", resid)):
         quintil = v <= np.percentile(v, 20)
         punto = np.array([np.average(v[yo == g], weights=lo[yo == g]) for g in range(k)])
-        bt = medias_boot(v, yo, lo, mun, k, N_BOOT, rng)
+        bt, bs = boot_h5(v, yo, lo, mun, k, N_BOOT, rng)
         lo_ci, hi_ci = np.nanpercentile(bt, [2.5, 97.5], axis=0)
+        s_lo, s_hi = np.nanpercentile(bs, [2.5, 97.5], axis=0)
         q = (lo[quintil & (yo == g)].sum() / lo[quintil].sum() for g in range(k))
         peso = (lo[yo == g].sum() / lo.sum() for g in range(k))
         sobre = np.array([a / b for a, b in zip(q, peso)])
         tab[f"{nombre}_media"], tab[f"{nombre}_ic95_inf"], tab[f"{nombre}_ic95_sup"] = punto.round(3), lo_ci.round(3), hi_ci.round(3)
         tab[f"{nombre}_sobrerrepresentacion_peor_quintil"] = sobre.round(3)
-        tab[f"H5_candidato_{nombre}"] = (hi_ci < 0) & (sobre >= H5_SOBRERREPRESENTACION)
+        tab[f"{nombre}_sobrerrepresentacion_ic95_inf"] = s_lo.round(3)
+        tab[f"{nombre}_sobrerrepresentacion_ic95_sup"] = s_hi.round(3)
+        candidato = (hi_ci < 0) & (s_lo > 1)
+        if nombre == "cambio_ajustado":
+            caida_real = hi_ci < 0
+        else:                                   # más allá de la tendencia, pero solo en grupos cuya participación cayó
+            candidato = candidato & caida_real
+        tab[f"H5_candidato_{nombre}"] = candidato
+        tab[f"H5_candidato_{nombre}_umbral_original"] = (hi_ci < 0) & (sobre >= H5_SOBRERREPRESENTACION_ORIGINAL)
     res = {
         "operacionalizacion (propuesta)": {"grupo_estable": f"Jaccard medio >= {JACCARD_ESTABLE}",
                                            "H1": "estable, mediana de nivel >= P75 y mediana de volatilidad <= mediana",
                                            "H4": f"estable, mediana de nivel <= P25 y |media de tendencia| <= {H4_TENDENCIA_MAX_DE} DE",
-                                           "H5": f"IC95 de la media < 0 y sobrerrepresentación en el peor quintil >= {H5_SOBRERREPRESENTACION}"},
+                                           "H5": "IC95 de la media < 0 e IC95 de la sobrerrepresentación en el peor quintil de la misma "
+                                                 "variable > 1; en la versión sin tendencia, además IC95 del cambio ajustado < 0 (caída real)",
+                                           "H5_umbral_original": f"IC95 de la media < 0 y sobrerrepresentación puntual >= {H5_SOBRERREPRESENTACION_ORIGINAL}"},
         "umbrales_H1_H4": {"nivel_P25": round(float(p25), 3), "nivel_P75": round(float(p75), 3), "volatilidad_mediana": round(mediana_vol, 3),
                    "tendencia_DE": round(sd_tend, 3), "H4_tendencia_maxima_abs": round(H4_TENDENCIA_MAX_DE * sd_tend, 3)},
         "H1_se_sostiene": bool(tab["H1_candidato"].any()), "H1_grupos": tab.loc[tab["H1_candidato"], "grupo"].tolist(),
@@ -398,9 +429,12 @@ def evaluar_hipotesis(T, df, part, y, k) -> tuple[dict, pd.DataFrame]:
         "H5_grupos_cambio_ajustado": tab.loc[tab["H5_candidato_cambio_ajustado"], "grupo"].tolist(),
         "H5_se_sostiene_sin_tendencia": bool(tab["H5_candidato_residuo_sin_tendencia"].any()),
         "H5_grupos_sin_tendencia": tab.loc[tab["H5_candidato_residuo_sin_tendencia"], "grupo"].tolist(),
+        "H5_grupos_cambio_ajustado_umbral_original": tab.loc[tab["H5_candidato_cambio_ajustado_umbral_original"], "grupo"].tolist(),
+        "H5_grupos_sin_tendencia_umbral_original": tab.loc[tab["H5_candidato_residuo_sin_tendencia_umbral_original"], "grupo"].tolist(),
         "H5_secciones_evaluadas": int(obs.sum()), "H5_correlacion_cambio_vs_tendencia": round(float(np.corrcoef(cambio, tend)[0, 1]), 3),
         "nota_H5": "cambio_ajustado correlaciona con la tendencia (fase 3, §3.1) y la tendencia entra al agrupamiento: la versión "
-                   "sin_tendencia es la que prueba si el deterioro se concentra más allá de lo que la tendencia ya implica.",
+                   "sin_tendencia prueba si el deterioro se concentra más allá de lo que la tendencia ya implica, y solo cuenta "
+                   "grupos cuya participación cayó (un grupo que sube menos de lo que su tendencia implica no se deteriora).",
     }
     return res, tab
 

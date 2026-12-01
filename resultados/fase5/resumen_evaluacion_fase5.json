@@ -12,19 +12,19 @@
     "T3_R2_medio": 0.0386
   },
   "robustez": {
-    "umbral_estable_ensamble": 0.6,
+    "umbral_estable_ensamble": 0.5,
     "razon_frontera_kmeans": 0.8,
     "pct_secciones": {
-      "Núcleo": 52.11,
-      "Estable solo en el ensamble": 23.57,
-      "Frontera": 14.26,
-      "Estable solo en K-means": 10.07
+      "Núcleo": 59.88,
+      "Estable solo en el ensamble": 33.05,
+      "Frontera": 4.77,
+      "Estable solo en K-means": 2.3
     },
     "pct_LN": {
-      "Estable solo en K-means": 9.89,
-      "Estable solo en el ensamble": 23.79,
-      "Frontera": 12.86,
-      "Núcleo": 53.45
+      "Estable solo en K-means": 2.0,
+      "Estable solo en el ensamble": 32.6,
+      "Frontera": 4.05,
+      "Núcleo": 61.35
     },
     "sensibilidad_umbral_ensamble": {
       "0.50": {
@@ -157,7 +157,8 @@
       "grupo_estable": "Jaccard medio >= 0.75",
       "H1": "estable, mediana de nivel >= P75 y mediana de volatilidad <= mediana",
       "H4": "estable, mediana de nivel <= P25 y |media de tendencia| <= 0.25 DE",
-      "H5": "IC95 de la media < 0 y sobrerrepresentación en el peor quintil >= 1.5"
+      "H5": "IC95 de la media < 0 e IC95 de la sobrerrepresentación en el peor quintil de la misma variable > 1; en la versión sin tendencia, además IC95 del cambio ajustado < 0 (caída real)",
+      "H5_umbral_original": "IC95 de la media < 0 y sobrerrepresentación puntual >= 1.5"
     },
     "umbrales_H1_H4": {
       "nivel_P25": -4.582,
@@ -178,13 +179,22 @@
     ],
     "H5_se_sostiene_sin_tendencia": true,
     "H5_grupos_sin_tendencia": [
+      1,
+      2
+    ],
+    "H5_grupos_cambio_ajustado_umbral_original": [
+      0,
+      1,
+      2
+    ],
+    "H5_grupos_sin_tendencia_umbral_original": [
       2,
       4,
       6
     ],
     "H5_secciones_evaluadas": 53050,
     "H5_correlacion_cambio_vs_tendencia": 0.873,
-    "nota_H5": "cambio_ajustado correlaciona con la tendencia (fase 3, §3.1) y la tendencia entra al agrupamiento: la versión sin_tendencia es la que prueba si el deterioro se concentra más allá de lo que la tendencia ya implica."
+    "nota_H5": "cambio_ajustado correlaciona con la tendencia (fase 3, §3.1) y la tendencia entra al agrupamiento: la versión sin_tendencia prueba si el deterioro se concentra más allá de lo que la tendencia ya implica, y solo cuenta grupos cuya participación cayó (un grupo que sube menos de lo que su tendencia implica no se deteriora)."
   },
   "T7_por_k": {
     "4": {

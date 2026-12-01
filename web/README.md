@@ -22,7 +22,7 @@ npm run datos      # regenera public/data desde el repositorio del proyecto (ver
 | Tema | Hallazgo |
 |---|---|
 | Stack del proyecto | Python (pandas, scikit-learn, tslearn, geopandas) con `uv`; CRISP-DM documentado en `docs/`. No había frontend. |
-| Resultados definitivos | Rama `origin/feat/evaluacion-despliegue` (fase 5, commit `189a2ac`): tipología base **K-means sobre la forma sin nivel, k = 7**, con el ensamble de coasociación como capa de robustez. `resultados/fase5/` trae el paquete de despliegue (sección → perfil, perfiles, curvas, contexto, entidades, composición municipal, árbol T6, hipótesis). |
+| Resultados definitivos | Fase 5 (commit `189a2ac`, fusionado en `main` desde `feat/evaluacion-despliegue`): tipología base **K-means sobre la forma sin nivel, k = 7**, con el ensamble de coasociación como capa de robustez. `resultados/fase5/` trae el paquete de despliegue (sección → perfil, perfiles, curvas, contexto, entidades, composición municipal, árbol T6, hipótesis). |
 | Datos locales no versionados | `data/processed/secciones_2021.parquet` y `municipios_2021.parquet` (EPSG:6372), `cruce_municipios_ine_inegi.csv`, `fase3/tabla_analitica.parquet`. Sirven para centroides, mapa municipal, nombres y para re-ajustar el árbol. |
 | Nombres de perfiles | Nombres de trabajo adoptados por el equipo (`docs/fase5_evaluacion_despliegue.md` §3.5). No pasaron la prueba de nombre ciego (N3); el sitio lo dice en cada ficha. |
 | No listo para integrar | Estrategia por perfil (N2), prueba de nombre ciego (N3), elección final k = 7 vs. k = 6, umbral de núcleo (0.60). Se muestran como decisiones abiertas, no como resultados. |

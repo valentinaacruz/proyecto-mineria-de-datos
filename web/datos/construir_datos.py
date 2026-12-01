@@ -8,7 +8,7 @@ Construye los datos que consume PULSO ELECTORAL a partir de los resultados del r
 Fuentes (nada se inventa ni se re-estima, salvo el árbol de T6, que se re-ajusta con
 los mismos parámetros y se verifica contra las reglas publicadas):
 
-  * Resultados de la fase 5 en la rama del repositorio (por defecto origin/feat/evaluacion-despliegue):
+  * Resultados de la fase 5 en la rama del repositorio (por defecto origin/main, donde se fusionó la fase 5):
       resultados/fase5/*.csv, *.json, *.txt  y  resultados/fase2/tablas/nacional_por_eleccion.csv
   * Archivos locales no versionados del repositorio (los genera src/fase2 y src/fase3):
       data/processed/secciones_2021.parquet     (polígonos de sección, EPSG:6372)
@@ -79,7 +79,7 @@ def r(x, n=3):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=str(AQUI.parents[2]))  # raíz del repositorio (web/datos → ../..)
-    ap.add_argument("--rama", default="origin/feat/evaluacion-despliegue")
+    ap.add_argument("--rama", default="origin/main")
     a = ap.parse_args()
     repo, rama = Path(a.repo).resolve(), a.rama
     SALIDA.mkdir(parents=True, exist_ok=True)

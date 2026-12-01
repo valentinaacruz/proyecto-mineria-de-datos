@@ -241,14 +241,14 @@ En `data/processed/fase3/` (no se versionan; se regeneran en menos de 10 segundo
 
 | Archivo | Filas × columnas | Contenido |
 |---|---|---|
-| `tabla_analitica.parquet` | 60,934 × 84 | Todo: trayectorias, marcas de imputación, variables, contexto e identificadores. Sin celdas vacías |
+| `tabla_analitica.parquet` | 60,934 × 84 (83 variables y la clave `sid`) | Todo: trayectorias, marcas de imputación, variables, contexto e identificadores. Sin celdas vacías |
 | `matriz_forma.parquet` | 60,934 × 6 + peso | Variables z de la serie completa |
 | `matriz_forma_2009_2018.parquet` | 60,934 × 6 + peso | Variables z de la ventana 2009–2018 |
 | `trayectoria_centrada.parquet` | 60,934 × 6 + peso | r − nivel por elección (pp) |
 | `trayectoria_centrada_2009_2018.parquet` | 60,934 × 4 + peso | Ídem con la ventana 2009–2018 |
 | `modelado_muestra.parquet`, `modelado_bootstrap.parquet` | — | Muestra de evaluación y réplicas bootstrap fijas (§6) |
 
-Archivos intermedios: `trayectorias.parquet`, `variables.parquet` y `contexto.parquet`. El diccionario de las 84 columnas de la tabla analítica está en `resultados/fase3/tablas/diccionario_tabla_analitica.csv`. En todos los archivos las secciones van en el mismo orden.
+Archivos intermedios: `trayectorias.parquet`, `variables.parquet` y `contexto.parquet`. El diccionario de las 84 columnas de la tabla analítica (incluida la clave `sid`) está en `resultados/fase3/tablas/diccionario_tabla_analitica.csv`. En todos los archivos las secciones van en el mismo orden.
 
 ## 6. Preparación para el modelado en paralelo y el ensamble
 
@@ -317,7 +317,7 @@ La integración del ensamble queda a cargo de Leonardo; las entregas permiten es
 2. **Lista nominal mínima de 200.** Subirla a 300 dejaría 58,109 secciones: 2,825 menos y 0.95 pp menos de la lista nominal 2024. Se cambia en `MIN_LN`, al inicio de `01_seleccionar_limpiar.py`.
 3. **Brecha de género en la matriz de agrupamiento.** La propuesta solo menciona la brecha juvenil, pero promete describir las secciones «por su comportamiento por edad y sexo». Además, la brecha de género es el rasgo más persistente (r = 0.70). Si el equipo prefiere no usarla, basta con quitar `z_brecha_genero` de la entrada.
 4. **Concurrencia con elecciones locales.** Habría que construir a mano la tabla entidad × elección con los calendarios electorales locales. Serviría para explicar el vaivén con el árbol, pero no es indispensable para agrupar.
-5. **Corrección del ECEG en la fase 2.** La fase 2 usó `VIVPAR_HAB` como denominador de los indicadores de vivienda (§4.1). Se repitió el criterio C3 con los denominadores corregidos, en una copia aparte y sin modificar la fase 2. **La decisión no cambia**: el R² del Índice de Rezago Social pasa de 0.982 a 0.979, el del ingreso inferior a la línea de pobreza de 0.772 a 0.768, y ningún indicador se mueve más de 0.011. Aun así, conviene corregir las fórmulas de `src/fase2/05_comparar_coneval.py` (líneas 211–214) para que el repositorio sea consistente. Se deja a la autora de la fase 2.
+5. **Corrección del ECEG en la fase 2.** La fase 2 usó `VIVPAR_HAB` como denominador de los indicadores de vivienda (§4.1). Se repitió el criterio C3 con los denominadores corregidos, en una copia aparte y sin modificar la fase 2. **La decisión no cambia**: el R² del Índice de Rezago Social pasa de 0.982 a 0.979, el del ingreso inferior a la línea de pobreza de 0.772 a 0.768, y ningún indicador se mueve más de 0.011. Las fórmulas de `src/fase2/05_comparar_coneval.py` ya se corrigieron y la fase 2 reporta los valores corregidos.
 6. **Referencia de T3.** ✔ **Decidido por el equipo (19-nov-2026): los estados agrupados en k regiones sustituyen a las 32 entidades.** Quedó registrado como versión 3 de la fase 1. La evidencia se calculó en el universo de la fase 3 con la participación observada (sin imputar):
 
    | Referencia | R² 2021 | R² 2024 |

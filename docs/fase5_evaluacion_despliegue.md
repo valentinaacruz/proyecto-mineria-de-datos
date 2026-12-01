@@ -34,7 +34,7 @@ La recomendación del ensamble (LEEME del ensamble, §5) es usar como **tipolog�
 
 | Insumo | Origen |
 |---|---|
-| Tabla analítica (60,934 secciones × 83 columnas) | Fase 3, `tabla_analitica.parquet` |
+| Tabla analítica (60,934 secciones × 84 columnas: 83 variables y la clave `sid`) | Fase 3, `tabla_analitica.parquet` |
 | Matriz `forma_sin_nivel` | Fase 3 |
 | Particiones, métricas y ficha de `k_means_forma_sin_nivel` | Fase 4, Leonardo |
 | Índice de estabilidad y margen por sección | Fase 4, ensamble de coasociación (Leonardo) |

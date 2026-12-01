@@ -178,7 +178,8 @@ def perfiles() -> None:
                     continue
                 m = lab == g
                 ent = T.entidad[m].value_counts(normalize=True) * 100
-                sobre = (T.entidad[m].value_counts(normalize=True) / T.entidad.value_counts(normalize=True)).sort_values()
+                # solo entidades con secciones en el grupo (las demás darían NaN y quedaban primero al invertir el orden)
+                sobre = (T.entidad[m].value_counts(normalize=True) / T.entidad.value_counts(normalize=True)).dropna().sort_values(ascending=False)
                 filas.append({"entrada": entrada, "configuracion": nombre, "grupo": int(g), "secciones": int(n),
                               "pct_secciones": round(n / len(X) * 100, 2),
                               "pct_LN_2024": round(T.LN_2024[m].sum() / T.LN_2024.sum() * 100, 2),
@@ -189,7 +190,7 @@ def perfiles() -> None:
                               **{c: round(float(C[c][m].mean()), 2) for c in C.columns},
                               "entidades_principales_pct": "; ".join(f"{ENTIDADES[e]} {p:.1f}" for e, p in ent.head(5).items()),
                               "entidades_sobrerrepresentadas": "; ".join(f"{ENTIDADES[e]} ×{r:.1f}"
-                                                                          for e, r in sobre.iloc[::-1].head(5).items())})
+                                                                          for e, r in sobre.head(5).items())})
             print(f"{entrada} · {nombre}: listo", flush=True)
     tab = pd.DataFrame(filas)
     tab.to_csv(OUT / "modos_densos.csv", index=False)

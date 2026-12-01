@@ -158,7 +158,8 @@
       "H1": "estable, mediana de nivel >= P75 y mediana de volatilidad <= mediana",
       "H4": "estable, mediana de nivel <= P25 y |media de tendencia| <= 0.25 DE",
       "H5": "IC95 de la media < 0 e IC95 de la sobrerrepresentación en el peor quintil de la misma variable > 1; en la versión sin tendencia, además IC95 del cambio ajustado < 0 (caída real)",
-      "H5_umbral_original": "IC95 de la media < 0 y sobrerrepresentación puntual >= 1.5"
+      "H5_umbral_original": "IC95 de la media < 0 y sobrerrepresentación puntual >= 1.5",
+      "H3": "IC95 de la brecha joven media < 0 e IC95 de la sobrerrepresentación en su peor quintil > 1 (misma prueba que H5)"
     },
     "umbrales_H1_H4": {
       "nivel_P25": -4.582,
@@ -192,6 +193,15 @@
       4,
       6
     ],
+    "H3_se_sostiene_en_grupos": true,
+    "H3_grupos": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "H3_secciones_evaluadas": 60933,
+    "nota_H3": "La persistencia de la brecha joven (fase 3, r = 0.54) ya sostiene H3 como rasgo. Aquí se prueba si se concentra en algún grupo. Los efectos son pequeños frente a la brecha nacional (unos −22 pp): ver brecha_joven_media.",
     "H5_secciones_evaluadas": 53050,
     "H5_correlacion_cambio_vs_tendencia": 0.873,
     "nota_H5": "cambio_ajustado correlaciona con la tendencia (fase 3, §3.1) y la tendencia entra al agrupamiento: la versión sin_tendencia prueba si el deterioro se concentra más allá de lo que la tendencia ya implica, y solo cuenta grupos cuya participación cayó (un grupo que sube menos de lo que su tendencia implica no se deteriora)."

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+datos/tmp/
+*.tsbuildinfo
+.DS_Store
+# la raíz ignora cualquier carpeta data/: los datos del sitio sí se versionan
+!/public/data/

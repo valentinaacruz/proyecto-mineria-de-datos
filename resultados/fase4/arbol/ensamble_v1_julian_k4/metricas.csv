@@ -1,0 +1,5 @@
+profundidad,exactitud_balanceada_cv,base_balanceada_clase_mayoritaria,umbral_T6,T6_cumple,exactitud_simple_cv,base_simple_clase_mayoritaria,peor_entidad_exactitud,mejor_entidad_exactitud
+1,0.4165,0.25,0.35,True,0.4755,0.3834,0.0083,0.9485
+2,0.4253,0.25,0.35,True,0.4914,0.3834,0.1417,0.8875
+3,0.4485,0.25,0.35,True,0.5,0.3834,0.0543,0.8478
+4,0.4401,0.25,0.35,True,0.4918,0.3834,0.0543,0.8099

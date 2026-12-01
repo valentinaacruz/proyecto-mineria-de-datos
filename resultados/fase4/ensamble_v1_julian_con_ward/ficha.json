@@ -1,0 +1,37 @@
+{
+ "nombre": "ensamble_v1_julian_con_ward",
+ "autor": "José Julián Pérez Bustamante",
+ "version": "primera versión, rama feat/ensamble_v1_julian",
+ "algoritmo": "bagging de agrupamientos: coasociación de las bolsas bootstrap de los miembros, enlace promedio sobre 1 − coasociación y extensión por tablas de contingencia",
+ "miembros": {
+  "k_means_dtw": [
+   4
+  ],
+  "k_means_forma_sin_nivel": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "mezcla_gaussiana_forma": [
+   5,
+   6
+  ],
+  "ward_forma": [
+   4,
+   5
+  ]
+ },
+ "n_bolsas_por_k": 20,
+ "n_muestra": 8000,
+ "semilla": 20261118,
+ "k_elegido": 4,
+ "nota_k": "regla de la fase 1: cumple T2 y T4, mejor T3",
+ "segundos": 43.8,
+ "evaluacion": {
+  "T1": "silueta en forma frente al p95 de K-means en los 20 nulos de forma",
+  "T2": "ARI entre los consensos de las bolsas 1-10 y 11-20 (cota baja)",
+  "T3": "consenso de las particiones ventana_k* de los mismos miembros, sin bagging",
+  "T4_T5": "directos sobre la partición final"
+ }
+}

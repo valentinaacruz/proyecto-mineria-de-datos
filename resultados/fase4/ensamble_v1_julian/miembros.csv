@@ -1,0 +1,5 @@
+modelo,entrada,autor,k_que_entran,entra,motivo
+k_means_dtw,trayectoria_centrada,Abraham Nava,4,True,cumple T2 y T4
+k_means_forma_sin_nivel,forma_sin_nivel,Leonardo Negrete Mancera,4 5 6 7,True,cumple T2 y T4
+mezcla_gaussiana_forma,forma,Cruz Mendoza Valentina Ayelen,5 6,True,cumple T2 y T4
+ward_forma,forma,José Julián Pérez Bustamante,-,False,ninguna k cumple T2 y T4

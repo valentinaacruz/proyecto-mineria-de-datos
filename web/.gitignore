@@ -3,5 +3,6 @@ dist/
 datos/tmp/
 *.tsbuildinfo
 .DS_Store
-# la raíz ignora cualquier carpeta data/: los datos del sitio sí se versionan
+# la raíz ignora cualquier carpeta data/: estas sí se versionan
 !/public/data/
+!/src/data/

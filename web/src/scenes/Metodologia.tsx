@@ -55,7 +55,7 @@ export function Metodologia({ compacto = false }: { compacto?: boolean }) {
         <div className="cab-escena">
           <div>
             <p className="ceja" data-rev>
-              08 · Metodología y transparencia
+              09 · Metodología y transparencia
             </p>
             <h2 className="h-escena" id="met-tit" data-mask data-beat>
               {palabras("Cómo llegamos aquí")}

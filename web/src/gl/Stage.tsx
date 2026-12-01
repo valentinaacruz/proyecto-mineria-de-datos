@@ -151,11 +151,13 @@ export function usePasos(ref: RefObject<HTMLElement>, onPaso: (i: number) => voi
   useEffect(() => {
     if (!ref.current) return;
     const pasos = Array.from(ref.current.querySelectorAll<HTMLElement>(".paso"));
+    // en el teléfono la tarjeta entra desde abajo: el paso se activa en cuanto la tarjeta asoma
+    const linea = window.matchMedia("(max-width: 820px)").matches ? "72%" : "60%";
     const sts = pasos.map((p, i) =>
       ScrollTrigger.create({
         trigger: p,
-        start: "top 60%",
-        end: "bottom 60%",
+        start: "top " + linea,
+        end: "bottom " + linea,
         onToggle: (s) => s.isActive && cb.current(i),
       }),
     );

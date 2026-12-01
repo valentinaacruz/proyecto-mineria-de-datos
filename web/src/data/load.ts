@@ -1,4 +1,4 @@
-import { feature } from "topojson-client";
+import { feature, mesh } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { Attr, Geo, Resumen } from "./types";
 
@@ -101,10 +101,25 @@ export interface Poligono {
   bbox: [number, number, number, number];
 }
 
+let pTopo: Promise<Topology> | null = null;
+const cargarTopo = () => (pTopo ??= fetch(BASE + "mapa.topo.json").then((r) => r.json()));
+
+/** Fronteras estatales (cada arco una vez) como segmentos [x0, y0, x1, y1, …] en coordenadas normalizadas. */
+let pContornos: Promise<Float32Array> | null = null;
+export function cargarContornos() {
+  return (pContornos ??= cargarTopo().then((topo) => {
+    const m = mesh(topo, topo.objects.estados as GeometryCollection) as GeoJSON.MultiLineString;
+    const out: number[] = [];
+    m.coordinates.forEach((linea) => {
+      for (let j = 1; j < linea.length; j++) out.push(linea[j - 1][0], linea[j - 1][1], linea[j][0], linea[j][1]);
+    });
+    return new Float32Array(out);
+  }));
+}
+
 let pMapa: Promise<{ municipios: Poligono[]; estados: Poligono[] }> | null = null;
 export function cargarMapa() {
-  return (pMapa ??= fetch(BASE + "mapa.topo.json")
-    .then((r) => r.json())
+  return (pMapa ??= cargarTopo()
     .then((topo: Topology) => {
       const aPoligonos = (capa: string): Poligono[] => {
         const fc = feature(topo, topo.objects[capa] as GeometryCollection) as unknown as GeoJSON.FeatureCollection;

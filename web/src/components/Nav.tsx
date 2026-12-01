@@ -7,6 +7,7 @@ export const ESCENAS = [
   { id: "problema", t: "El problema" },
   { id: "evolucion", t: "15 años" },
   { id: "perfiles", t: "Siete perfiles" },
+  { id: "relieve", t: "Relieve 3D" },
   { id: "territorio", t: "Territorio" },
   { id: "explicacion", t: "Qué lo acompaña" },
   { id: "hallazgos", t: "Hallazgos" },

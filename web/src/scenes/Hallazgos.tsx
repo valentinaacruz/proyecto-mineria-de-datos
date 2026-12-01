@@ -63,7 +63,7 @@ export function Hallazgos() {
         <div className="cab-escena">
           <div>
             <p className="ceja" data-rev>
-              07 · Hallazgos
+              08 · Hallazgos
             </p>
             <h2 className="h-escena" id="hall-tit" data-mask data-beat>
               {palabras("Lo que el promedio no muestra")}

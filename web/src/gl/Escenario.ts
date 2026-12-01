@@ -30,11 +30,11 @@ function encuadre(e: Encuadre, ancho: number, alto: number): Rect {
     case "hero":
       return movil ? { x: 0.02, y: 0.34, w: 0.96, h: 0.6 } : { x: 0.36, y: 0.1, w: 0.62, h: 0.84 };
     case "derecha":
-      return movil ? { x: 0.04, y: 0.08, w: 0.92, h: 0.36 } : { x: 0.4, y: 0.1, w: 0.57, h: 0.82 };
+      return movil ? { x: 0.04, y: 0.18, w: 0.92, h: 0.34 } : { x: 0.4, y: 0.1, w: 0.57, h: 0.82 };
     case "izquierda":
-      return movil ? { x: 0.04, y: 0.08, w: 0.92, h: 0.36 } : { x: 0.03, y: 0.1, w: 0.57, h: 0.82 };
+      return movil ? { x: 0.04, y: 0.18, w: 0.92, h: 0.34 } : { x: 0.03, y: 0.1, w: 0.57, h: 0.82 };
     default:
-      return movil ? { x: 0.04, y: 0.08, w: 0.92, h: 0.36 } : { x: 0.06, y: 0.12, w: 0.88, h: 0.8 };
+      return movil ? { x: 0.04, y: 0.18, w: 0.92, h: 0.34 } : { x: 0.06, y: 0.12, w: 0.88, h: 0.8 };
   }
 }
 

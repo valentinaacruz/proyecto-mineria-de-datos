@@ -2725,3 +2725,19 @@ body.relieve-abierto .relieve {
     animation: none;
   }
 }
+
+/* Estrategias por perfil (N2): siete tarjetas en la rejilla de tres; la última ocupa la fila completa. */
+.aplic-perfiles h4 {
+  font-size: 17px;
+  line-height: 1.25;
+  text-transform: none;
+  display: flex;
+  align-items: center;
+}
+.aplic-perfiles p b {
+  color: var(--ink, #16112f);
+  font-weight: 600;
+}
+.aplic-perfiles > div:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}

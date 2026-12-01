@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useDatos } from "../data/DataContext";
-import { PERFILES } from "../lib/perfiles";
+import { ESTRATEGIAS, ORDEN, PERFILES } from "../lib/perfiles";
 import { num, pct } from "../lib/format";
 import { useRevelar, palabras } from "../lib/motion";
 
@@ -53,7 +53,7 @@ export function Hallazgos() {
       cifra: pct(ev.robustez.pct_LN["Núcleo"], 1),
       t: "de la lista nominal es núcleo: su perfil se confirma por dos caminos.",
       d: `Al repetir el modelo sin las ${num(ev.sensibilidad_sin_imputar.k7.secciones_con_imputacion)} secciones con datos estimados, la concordancia fue de ${num(ev.sensibilidad_sin_imputar.k7.ARI_entrega_vs_refit_sin_imputar, 3)} sobre 1 y ningún perfil cambió su peso más de 0.6 puntos.`,
-      c: "El tamaño del núcleo depende del umbral de estabilidad (0.60, una propuesta del equipo); con 0.70 sería menor. Las secciones de frontera deben leerse con cautela.",
+      c: "El núcleo exige que la sección no esté en la frontera del K-means y que la mayoría de los modelos la agrupe igual (umbral de 0.5). Las secciones de frontera deben leerse con cautela.",
     },
   ];
 
@@ -126,29 +126,30 @@ export function Hallazgos() {
         <p className="ceja" style={{ marginTop: 56 }} data-rev>
           Estrategias propuestas para discutir
         </p>
-        <div className="aplic" data-beat>
-          {[
-            { v: "Recuperar", ids: [0, 2, 1], q: pierde, d: "Reconectar a las secciones que se alejan: cercanía y mensajes sobre lo que se decide en lo local." },
-            { v: "Activar", ids: [3, 5], q: pres, d: "Llevar a la intermedia a quien sí vota en presidenciales: recordatorios y explicar qué se elige en 2027." },
-            { v: "Sostener", ids: [4, 6], q: sube, d: "Cuidar la participación que ya crece: casillas cercanas, buena logística y materiales en lenguas indígenas." },
-          ].map((e, i) => (
-            <div key={e.v} data-rev={i}>
-              <p className="quien">
-                {pct(e.q, 1)} de la lista nominal · {e.ids.length} perfiles
-              </p>
-              <h4>{e.v}</h4>
-              <p>{e.d}</p>
-              <div style={{ display: "flex", gap: 6, marginTop: 14 }}>
-                {e.ids.map((g) => (
-                  <i key={g} className="rombo" style={{ background: PERFILES[g].color }} title={PERFILES[g].nombre} />
-                ))}
+        <div className="aplic aplic-perfiles" data-beat>
+          {ORDEN.map((id, i) => {
+            const e = ESTRATEGIAS[id];
+            return (
+              <div key={id} data-rev={i % 3}>
+                <p className="quien">
+                  {pct(G[id].pct_ln, 1)} de la lista nominal · 2027: {e.prioridad}
+                </p>
+                <h4>
+                  <i className="rombo" style={{ background: PERFILES[id].color, marginRight: 8 }} />
+                  {PERFILES[id].nombre}
+                </h4>
+                <p>
+                  <b>Objetivo:</b> {e.objetivo} · <b>Foco:</b> {e.foco} · <b>Canal:</b> {e.canal}
+                </p>
+                <p style={{ marginTop: 8 }}>{e.mensaje}</p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <p className="nota" style={{ marginTop: 12 }}>
-          Son propuestas de trabajo del equipo para discutir con quien diseña la promoción del voto. No se evaluaron: este análisis no demuestra que alguna funcione.
-          La estrategia por perfil (criterio N2) sigue pendiente.
+          Cada estrategia combina un objetivo, un foco y un canal derivados de la forma de la trayectoria y del contexto; dos perfiles comparten
+          estrategia solo si coinciden en los tres (criterio N2), y aquí ninguno coincide. Son propuestas del equipo para discutir con quien diseña la
+          promoción del voto. No se evaluaron: este análisis no demuestra que alguna funcione.
         </p>
 
         <div className="no-dice" data-rev>

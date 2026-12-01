@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { StageProvider } from "../gl/Stage";
 import { Hero } from "./Hero";
@@ -6,6 +7,7 @@ import { Problema } from "./Problema";
 import { Evolucion } from "./Evolucion";
 import { Perfiles } from "./Perfiles";
 import { Territorio } from "./Territorio";
+import { Relieve } from "./Relieve";
 import { Explicacion } from "./Explicacion";
 import { Hallazgos } from "./Hallazgos";
 import { Metodologia } from "./Metodologia";
@@ -35,6 +37,24 @@ export default function Recorrido({ listo }: { listo: boolean }) {
       clearTimeout(t);
     };
   }, []);
+  // en el teléfono la tarjeta de cada paso queda pegada abajo mientras se lee; cuando su paso termina
+  // y sube hacia la gráfica (mitad superior), se desvanece para no taparla
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(max-width: 820px)", () => {
+      const sts = Array.from(document.querySelectorAll<HTMLElement>(".scrolly-pasos .paso")).map((paso) => {
+        const card = paso.querySelector<HTMLElement>(".paso-c");
+        return ScrollTrigger.create({
+          trigger: paso,
+          start: "top bottom",
+          end: () => `bottom ${Math.round(window.innerHeight * 0.55 + (card?.offsetHeight ?? 0) + 14)}px`,
+          onToggle: (s) => card?.classList.toggle("fuera", !s.isActive),
+        });
+      });
+      return () => sts.forEach((s) => s.kill());
+    });
+    return () => mm.revert();
+  }, []);
   return (
     <StageProvider>
       <main id="contenido">
@@ -42,6 +62,7 @@ export default function Recorrido({ listo }: { listo: boolean }) {
         <Problema />
         <Evolucion />
         <Perfiles />
+        <Relieve />
         <Territorio />
         <Explicacion />
         <Hallazgos />

@@ -91,7 +91,7 @@ export function Hero({ listo }: { listo: boolean }) {
       </div>
       <div className="hero-pie">
         <span>
-          <span className="flecha">↓</span>&nbsp; Desliza · o pulsa <b>P</b> para presentar
+          <span className="flecha">↓</span>&nbsp; Desliza<span className="presentar-tecla"> · o pulsa <b>P</b> para presentar</span>
         </span>
         <span className="hero-leyenda">Cada punto es una sección electoral real, en su ubicación. Datos: INE, conteos censales de participación.</span>
       </div>

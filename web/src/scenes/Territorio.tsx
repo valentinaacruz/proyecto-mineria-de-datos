@@ -13,7 +13,7 @@ export function Territorio() {
       <div className="cab-escena" style={{ padding: "0 var(--pad)" }}>
         <div>
           <p className="ceja" data-rev>
-            05 · Exploración territorial
+            06 · Exploración territorial
           </p>
           <h2 className="h-escena" id="terr-tit" data-mask data-beat>
             {palabras("Cada sección en su lugar")}

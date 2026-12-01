@@ -15,7 +15,7 @@ export function Explicacion() {
       <div className="cab-escena">
         <div>
           <p className="ceja" data-rev>
-            06 · ¿Qué acompaña a cada perfil?
+            07 · ¿Qué acompaña a cada perfil?
           </p>
           <h2 className="h-escena" id="exp-tit" data-mask data-beat>
             {palabras("El contexto inclina, no decide")}

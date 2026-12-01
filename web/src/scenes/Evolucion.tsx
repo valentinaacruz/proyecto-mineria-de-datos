@@ -272,7 +272,7 @@ function Pulso() {
           <div className="paso" key={a} data-beat>
             <div className="paso-c">
               {i === 0 && <p className="ceja">El mapa late</p>}
-              <p className="grande">{a}</p>
+              <p className="grande anio-paso">{a}</p>
               <p className="sub">{nota(i)}</p>
               {i === 0 && (
                 <p className="nota">

@@ -114,7 +114,9 @@ export const PERFILES: Perfil[] = [
  * Cada una combina tres componentes derivados de las variables de forma y de contexto con reglas fijas:
  *   objetivo  tendencia z ≤ −0.5 → frenar la caída; vaivén z ≥ 0.5 → activar en intermedias; tendencia z ≥ 0.5 → consolidar el alza
  *   foco      brecha con |z| ≥ 0.75: género + → hombres; género − → mujeres; joven + → jóvenes como multiplicadores
- *   canal     ≥ 60% urbano y ≥ 33% con computadora → digital; rural o con más pobreza → presencial; ≥ 15% lengua indígena → además, en lenguas indígenas
+ *   canal     ≥ 60% urbano y ≥ 33% de viviendas con computadora → digital (perfiles 0, 3 y 5);
+ *             < 33% con computadora → presencial (1, 4 y 6); cualquier otro caso → mixto (2: 58% urbano, 35% con computadora);
+ *             además, ≥ 15% de población de lengua indígena → materiales en lenguas indígenas (6)
  * Dos perfiles comparten estrategia solo si coinciden en los tres; con esta definición ninguno coincide.
  * Son propuestas sin evaluar.
  */

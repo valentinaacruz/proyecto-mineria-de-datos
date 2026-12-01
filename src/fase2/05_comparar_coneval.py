@@ -200,18 +200,22 @@ e = e.merge(geo, on="sid", how="left")
 e["mun"] = e.ENTIDAD_y.astype("int64") * 1000 + e.MUNICIPIO.astype("int64") if "ENTIDAD_y" in e else e.ENTIDAD.astype("int64") * 1000 + e.MUNICIPIO.astype("int64")
 e["GRAPROES_x_P15"] = e.GRAPROES * e.P_15YMAS
 cols_suma = ["POBTOT", "P_3YMAS", "P_5YMAS", "P_12YMAS", "P_15YMAS", "P15YM_AN", "P15YM_SE", "P3YM_HLI", "PNACOE", "PRESOE15",
-             "PSINDER", "PDER_IMSS", "PDER_SEGP", "VIVPAR_HAB", "VPH_PISOTI", "VPH_NODREN", "VPH_AGUAFV", "VPH_S_ELEC", "VPH_REFRI",
+             "PSINDER", "PDER_IMSS", "PDER_SEGP", "VIVPARH_CV", "TVIVPARHAB", "VPH_PISOTI", "VPH_NODREN", "VPH_AGUAFV", "VPH_S_ELEC", "VPH_REFRI",
              "VPH_LAVAD", "VPH_INTER", "VPH_PC", "VPH_CEL", "VPH_AUTOM", "VPH_1DOR", "OCUPVIVPAR", "PEA", "PDESOCUP", "P_60YMAS",
              "POB0_14", "TOTHOG", "HOGJEF_F", "POB_AFRO", "PCON_DISC", "GRAPROES_x_P15"]
+# Denominadores del diccionario del ECEG: los indicadores de vivienda (VPH_*) se captan sobre las viviendas particulares
+# habitadas con características, incluidas las que no tienen información de ocupantes (VIVPARH_CV), y OCUPVIVPAR incluye
+# la estimación de ocupantes de esas viviendas (TVIVPARHAB). La primera versión usaba VIVPAR_HAB, que las excluye
+# (fase 3, §4.1 y §7, decisión 5).
 m = e.groupby("mun")[cols_suma].sum(min_count=1)
 X = pd.DataFrame({
     "escolaridad_promedio": m.GRAPROES_x_P15 / m.P_15YMAS, "pct_analfabeta": m.P15YM_AN / m.P_15YMAS, "pct_sin_escolaridad": m.P15YM_SE / m.P_15YMAS,
     "pct_lengua_indigena": m.P3YM_HLI / m.P_3YMAS, "pct_nacio_otra_entidad": m.PNACOE / m.POBTOT, "pct_otra_entidad_2015": m.PRESOE15 / m.P_5YMAS,
     "pct_sin_derechohabiencia": m.PSINDER / m.POBTOT, "pct_imss": m.PDER_IMSS / m.POBTOT, "pct_seguro_popular": m.PDER_SEGP / m.POBTOT,
-    "pct_piso_tierra": m.VPH_PISOTI / m.VIVPAR_HAB, "pct_sin_drenaje": m.VPH_NODREN / m.VIVPAR_HAB, "pct_agua_fuera": m.VPH_AGUAFV / m.VIVPAR_HAB,
-    "pct_sin_electricidad": m.VPH_S_ELEC / m.VIVPAR_HAB, "pct_refrigerador": m.VPH_REFRI / m.VIVPAR_HAB, "pct_lavadora": m.VPH_LAVAD / m.VIVPAR_HAB,
-    "pct_internet": m.VPH_INTER / m.VIVPAR_HAB, "pct_computadora": m.VPH_PC / m.VIVPAR_HAB, "pct_celular": m.VPH_CEL / m.VIVPAR_HAB,
-    "pct_automovil": m.VPH_AUTOM / m.VIVPAR_HAB, "pct_un_dormitorio": m.VPH_1DOR / m.VIVPAR_HAB, "ocupantes_por_vivienda": m.OCUPVIVPAR / m.VIVPAR_HAB,
+    "pct_piso_tierra": m.VPH_PISOTI / m.VIVPARH_CV, "pct_sin_drenaje": m.VPH_NODREN / m.VIVPARH_CV, "pct_agua_fuera": m.VPH_AGUAFV / m.VIVPARH_CV,
+    "pct_sin_electricidad": m.VPH_S_ELEC / m.VIVPARH_CV, "pct_refrigerador": m.VPH_REFRI / m.VIVPARH_CV, "pct_lavadora": m.VPH_LAVAD / m.VIVPARH_CV,
+    "pct_internet": m.VPH_INTER / m.VIVPARH_CV, "pct_computadora": m.VPH_PC / m.VIVPARH_CV, "pct_celular": m.VPH_CEL / m.VIVPARH_CV,
+    "pct_automovil": m.VPH_AUTOM / m.VIVPARH_CV, "pct_un_dormitorio": m.VPH_1DOR / m.VIVPARH_CV, "ocupantes_por_vivienda": m.OCUPVIVPAR / m.TVIVPARHAB,
     "tasa_pea": m.PEA / m.P_12YMAS, "pct_desocupada": m.PDESOCUP / m.PEA, "pct_60_mas": m.P_60YMAS / m.POBTOT, "pct_0_14": m.POB0_14 / m.POBTOT,
     "pct_jefatura_femenina": m.HOGJEF_F / m.TOTHOG, "pct_afro": m.POB_AFRO / m.POBTOT, "pct_discapacidad": m.PCON_DISC / m.POBTOT,
     "log_poblacion": np.log1p(m.POBTOT),

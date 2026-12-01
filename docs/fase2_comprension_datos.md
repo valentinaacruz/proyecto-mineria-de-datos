@@ -321,11 +321,13 @@ Ninguna clave INEGI quedó asignada a dos municipios INE.
 |---|---|---|
 | **C1. Cobertura** (lista nominal 2024 de las secciones con las seis elecciones) | 99.7% (2010), 99.6% (2015), 100% (2020) | 99.7% (2010), 99.6% (2015), 99.96% (2020) |
 | **C2. Comparabilidad temporal** | **No comparable**: la nota del IRS 2020 dice que, por su metodología, «no es posible realizar un análisis del comportamiento del índice o del grado de rezago entre los periodos». La versión comparable solo existe como script | **Comparable**: «serie quinquenal comparable 2010-2020» con la misma metodología |
-| **C3. Valor añadido sobre el ECEG** (R², validación cruzada por entidad) | **0.98** en el índice y en todos sus indicadores: el ECEG lo reproduce casi por completo | 0.84 pobreza; 0.84 pobreza extrema; **0.77** ingreso inferior a la línea de pobreza; **0.69** vulnerables por ingreso; 0.28 carencia por alimentación |
+| **C3. Valor añadido sobre el ECEG** (R², validación cruzada por entidad) | **0.98** en el índice y de 0.98 a 1.00 en sus indicadores: el ECEG lo reproduce casi por completo | 0.84 pobreza; 0.85 pobreza extrema; **0.77** ingreso inferior a la línea de pobreza; **0.70** vulnerables por ingreso; 0.27 carencia por alimentación |
 | **C4. Granularidad** | También por localidad (2000–2020) | Municipal; existe una medición para localidades urbanas en 2020 |
 | **C5. Interpretabilidad** | Índice compuesto, difícil de leer en una regla | Porcentajes de personas con carencias concretas; se leen directo en una regla |
 
 ![Valor añadido sobre el ECEG](../resultados/fase2/fig/f13_coneval_valor_anadido.png)
+
+Los valores de C3 usan los denominadores de vivienda corregidos en la fase 3 (§4.1): viviendas con características (`VIVPARH_CV`) en lugar de viviendas habitadas (`VIVPAR_HAB`). Con la corrección, el R² del índice pasa de 0.982 a 0.979 y el del ingreso inferior a la línea de pobreza, de 0.772 a 0.768; ningún indicador cambia más de 0.011 y la decisión no cambia.
 
 Las dos fuentes están muy relacionadas: r = 0.78 entre el índice y la pobreza en 2020, y 0.88 con la pobreza extrema.
 

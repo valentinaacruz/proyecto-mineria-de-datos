@@ -18,7 +18,7 @@ Este documento cubre la parte de la fase 5 que corresponde a la **evaluación in
 | 4 | **T7: el ARI medio entre los cuatro algoritmos es 0.29, 0.27, 0.27 y 0.23** para k = 4 a 7 | Menor que 0.3 en todos los k: las conclusiones se apoyan en las variables de forma y no en cortes rígidos (fase 1) |
 | 5 | **Robustez:** 61.3% de la lista nominal es núcleo (fuera de la frontera del K-means y con acuerdo mayoritario en el ensamble) y 36.7% cae en la frontera del K-means. El umbral de acuerdo es 0.5, regla de mayoría; sustituye al 0.60 de la versión 2.0, con el que el núcleo era 53.5% | Lo que distingue a las secciones robustas es sobre todo la frontera del K-means: fuera de ella el perfil se conserva en el 91% de las réplicas bootstrap y en ella en el 69% |
 | 6 | **Sin las 7,884 secciones imputadas** el modelo apenas cambia: ARI de 0.955 (piso de ruido de 0.982), centroides desplazados a lo más 0.09 desviaciones estándar y entre 97.1% y 99.2% de las secciones conservan su grupo | La imputación municipal no distorsiona los perfiles de forma apreciablemente |
-| 7 | **H1 y H4 no se sostienen como grupos estables; existen como rasgo de nivel. H5 se sostiene:** con `cambio_ajustado`, en los grupos 0, 1 y 2 (44.5% de la lista nominal), y el grupo 0 reúne la mitad del peor quintil. Casi todo es la tendencia (el efecto se reduce entre 79% y 97% al quitarla); más allá de ella queda alrededor de 1 pp en los grupos 1 y 2 | El deterioro se concentra en el perfil de descenso sostenido, pero es sobre todo su propia tendencia |
+| 7 | **H1 y H4 no se sostienen como grupos estables; existen como rasgo de nivel. H3 se sostiene, pero difusa:** la brecha joven negativa aparece en cuatro grupos con efectos pequeños, y el rasgo distintivo es el contrario (grupos 2 y 6). **H5 se sostiene:** con `cambio_ajustado`, en los grupos 0, 1 y 2 (44.5% de la lista nominal), y el grupo 0 reúne la mitad del peor quintil. Casi todo es la tendencia (el efecto se reduce entre 79% y 97% al quitarla); más allá de ella queda alrededor de 1 pp en los grupos 1 y 2 | El deterioro se concentra en el perfil de descenso sostenido, pero es sobre todo su propia tendencia |
 | 8 | **Siete perfiles descritos** por forma, curva media, contexto y geografía, con nombres de trabajo adoptados por el equipo | La estrategia por perfil (N2) está en el reporte final, §7.2; la prueba de nombre ciego (N3) sigue pendiente |
 | 9 | **Paquete de despliegue:** tabla sección → perfil (clave `sid`), perfiles, curvas, contexto, distribución por entidad y composición municipal | Queda lista para el mapa municipal y la consulta por sección (N4) |
 
@@ -52,7 +52,7 @@ El script comprueba que todas las entradas traen las mismas 60,934 secciones en 
 | T7: concordancia entre algoritmos | Fase 1, §3.3 | 2.4 |
 | Robustez: núcleo y frontera | LEEME del ensamble, §5 | 2.5 |
 | Repetir el agrupamiento con las 53,050 secciones sin imputar | Fase 3, §2.2 y §6.6 | 2.6 |
-| Hipótesis H1, H4 y H5 (`cambio_ajustado`) | Fase 1, §3.2; fase 3, §3.1 | 2.7 |
+| Hipótesis H1, H3, H4 y H5 (`cambio_ajustado`, `brecha_joven`) | Fase 1, §3.2; fase 3, §3.1 | 2.7 |
 | Descripción de los perfiles (M4) y paquete de despliegue | Fase 1 | 3 y 4 |
 
 ---
@@ -222,6 +222,21 @@ Cuatro grupos son estables (1, 2, 3 y 5); el 5 es muy estable en la escala de He
 **Ningún grupo cumple H1 ni H4, y el resultado no depende del requisito de estabilidad.** Los umbrales son P25 = −4.58 y P75 = 7.26 pp de nivel, mediana de volatilidad de 4.27 y tendencia máxima de 0.507 pp por elección. La mediana de nivel más alta, la del grupo 2, está en el percentil 71; la más baja, la del grupo 0, en el 36. Como el nivel no entra al agrupamiento, estas hipótesis, que exigen niveles extremos, solo podrían cumplirse por la relación entre forma y nivel.
 
 Para comprobarlo se repitió la prueba con la mezcla de gaussianas, que sí agrupa con el nivel. Ahí aparecen grupos con ambos patrones: uno de nivel alto y volatilidad baja con k = 6 (10.8% de la lista nominal, nivel en el percentil 82) y uno de nivel bajo sin tendencia con k = 5 (29.1%, percentil 20). Ninguno es estable: sus Jaccard son 0.70 y 0.64. A nivel de sección, el 10.9% de la lista nominal tiene nivel alto y volatilidad baja y el 6.6% nivel bajo sin tendencia, y el cuartil de nivel persiste entre 2009–2015 y 2018–2024 (59% y 61%, frente a 25% al azar). **H1 y H4 describen rasgos de nivel, no formas de trayectoria;** para localizarlos hay que cruzar el perfil con el nivel, que la tabla de despliegue incluye.
+
+**H3.** La fase 3 ya mostró que la brecha joven persiste (r = 0.54 entre 2009–2015 y 2018–2024), así que H3 se sostiene como rasgo. Aquí se prueba si se concentra en algún grupo, con la misma prueba que H5: IC95 de la brecha media < 0 e IC95 de la sobrerrepresentación en su peor quintil > 1. La brecha es la de 18–34 menos 55–74 años relativa a la nacional; negativa significa que los jóvenes se rezagan más que en el país. Se evalúan 60,933 secciones (todas, salvo la de brecha imputada).
+
+| Grupo | Brecha joven media (pp) [IC95] | Sobrerrepresentación en su peor quintil [IC95] | H3 |
+|---|---|---|---|
+| 0 | −1.790 [−2.135, −1.469] | 1.681 [1.550, 1.852] | sí |
+| 1 | −1.872 [−2.292, −1.481] | 2.044 [1.845, 2.238] | sí |
+| 2 | +7.784 [7.376, 8.295] | 0.001 [0.000, 0.003] | no |
+| 3 | +1.920 [1.372, 2.492] | 0.361 [0.284, 0.443] | no |
+| 4 | −1.714 [−1.959, −1.489] | 1.647 [1.476, 1.813] | sí |
+| 5 | −0.657 [−1.064, −0.206] | 1.134 [1.001, 1.261] | sí, al límite |
+| 6 | +7.169 [6.840, 7.510] | 0.012 [0.005, 0.020] | no |
+
+- **H3 se cumple en los grupos 0, 1, 4 y 5**, que suman el 60.1% de la lista nominal. No se concentra: los efectos son pequeños (de −0.7 a −1.9 pp, a lo más 0.3 desviaciones estándar) frente a una brecha nacional de unos −22 pp, y el grupo 5 pasa por 0.001.
+- **El rasgo distintivo es el contrario.** En los grupos 2 y 6 los jóvenes se rezagan mucho menos que en el país (+7.8 y +7.2 pp, unas 1.2 desviaciones estándar), y casi no tienen secciones en el peor quintil. Es la base del foco en jóvenes como multiplicadores de sus estrategias (reporte final, §7.2).
 
 **H5.** `cambio_ajustado` es el nivel de 2018–2024 menos el esperado por regresión a la media desde 2009–2015 (pp). Se evalúa solo con las 53,050 secciones sin imputar, porque el nivel de 2009–2015 de las imputadas es contrafactual (fase 3, §2.1). Los intervalos son de 1,000 remuestreos de municipios; el peor quintil se recalcula en cada réplica.
 

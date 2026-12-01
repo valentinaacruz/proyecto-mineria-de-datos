@@ -414,13 +414,31 @@ def evaluar_hipotesis(T, df, part, y, k) -> tuple[dict, pd.DataFrame]:
             candidato = candidato & caida_real
         tab[f"H5_candidato_{nombre}"] = candidato
         tab[f"H5_candidato_{nombre}_umbral_original"] = (hi_ci < 0) & (sobre >= H5_SOBRERREPRESENTACION_ORIGINAL)
+    # H3 (jóvenes ausentes) sobre los grupos, con la misma prueba que H5: IC95 de la brecha joven media < 0 e IC95 de la
+    # sobrerrepresentación en su peor quintil > 1. La brecha es la de 18-34 menos 55-74 años relativa a la nacional
+    # (negativa = los jóvenes se rezagan más que en el país); solo usa elecciones observadas, así que se evalúan todas
+    # las secciones salvo la de brecha imputada. Generador propio para no alterar los intervalos de H5.
+    okb = ~T["brecha_imputada"].to_numpy().astype(bool)
+    vb, yb, lb = T["brecha_joven"].to_numpy(float)[okb], y[okb], ln[okb]
+    bt, bs = boot_h5(vb, yb, lb, T["mun_ine"].to_numpy()[okb], k, N_BOOT, np.random.default_rng(SEMILLA))
+    lo_b, hi_b = np.nanpercentile(bt, [2.5, 97.5], axis=0)
+    s_lo_b, s_hi_b = np.nanpercentile(bs, [2.5, 97.5], axis=0)
+    q_b = vb <= np.percentile(vb, 20)
+    tab["brecha_joven_media"] = np.array([np.average(vb[yb == g], weights=lb[yb == g]) for g in range(k)]).round(3)
+    tab["brecha_joven_ic95_inf"], tab["brecha_joven_ic95_sup"] = lo_b.round(3), hi_b.round(3)
+    tab["brecha_joven_sobrerrepresentacion_peor_quintil"] = np.array(
+        [(lb[q_b & (yb == g)].sum() / lb[q_b].sum()) / (lb[yb == g].sum() / lb.sum()) for g in range(k)]).round(3)
+    tab["brecha_joven_sobrerrepresentacion_ic95_inf"], tab["brecha_joven_sobrerrepresentacion_ic95_sup"] = s_lo_b.round(3), s_hi_b.round(3)
+    tab["H3_candidato"] = (hi_b < 0) & (s_lo_b > 1)
     res = {
         "operacionalizacion (propuesta)": {"grupo_estable": f"Jaccard medio >= {JACCARD_ESTABLE}",
                                            "H1": "estable, mediana de nivel >= P75 y mediana de volatilidad <= mediana",
                                            "H4": f"estable, mediana de nivel <= P25 y |media de tendencia| <= {H4_TENDENCIA_MAX_DE} DE",
                                            "H5": "IC95 de la media < 0 e IC95 de la sobrerrepresentación en el peor quintil de la misma "
                                                  "variable > 1; en la versión sin tendencia, además IC95 del cambio ajustado < 0 (caída real)",
-                                           "H5_umbral_original": f"IC95 de la media < 0 y sobrerrepresentación puntual >= {H5_SOBRERREPRESENTACION_ORIGINAL}"},
+                                           "H5_umbral_original": f"IC95 de la media < 0 y sobrerrepresentación puntual >= {H5_SOBRERREPRESENTACION_ORIGINAL}",
+                                           "H3": "IC95 de la brecha joven media < 0 e IC95 de la sobrerrepresentación en su peor quintil > 1 "
+                                                 "(misma prueba que H5)"},
         "umbrales_H1_H4": {"nivel_P25": round(float(p25), 3), "nivel_P75": round(float(p75), 3), "volatilidad_mediana": round(mediana_vol, 3),
                    "tendencia_DE": round(sd_tend, 3), "H4_tendencia_maxima_abs": round(H4_TENDENCIA_MAX_DE * sd_tend, 3)},
         "H1_se_sostiene": bool(tab["H1_candidato"].any()), "H1_grupos": tab.loc[tab["H1_candidato"], "grupo"].tolist(),
@@ -431,6 +449,10 @@ def evaluar_hipotesis(T, df, part, y, k) -> tuple[dict, pd.DataFrame]:
         "H5_grupos_sin_tendencia": tab.loc[tab["H5_candidato_residuo_sin_tendencia"], "grupo"].tolist(),
         "H5_grupos_cambio_ajustado_umbral_original": tab.loc[tab["H5_candidato_cambio_ajustado_umbral_original"], "grupo"].tolist(),
         "H5_grupos_sin_tendencia_umbral_original": tab.loc[tab["H5_candidato_residuo_sin_tendencia_umbral_original"], "grupo"].tolist(),
+        "H3_se_sostiene_en_grupos": bool(tab["H3_candidato"].any()), "H3_grupos": tab.loc[tab["H3_candidato"], "grupo"].tolist(),
+        "H3_secciones_evaluadas": int(okb.sum()),
+        "nota_H3": "La persistencia de la brecha joven (fase 3, r = 0.54) ya sostiene H3 como rasgo. Aquí se prueba si se concentra "
+                   "en algún grupo. Los efectos son pequeños frente a la brecha nacional (unos −22 pp): ver brecha_joven_media.",
         "H5_secciones_evaluadas": int(obs.sum()), "H5_correlacion_cambio_vs_tendencia": round(float(np.corrcoef(cambio, tend)[0, 1]), 3),
         "nota_H5": "cambio_ajustado correlaciona con la tendencia (fase 3, §3.1) y la tendencia entra al agrupamiento: la versión "
                    "sin_tendencia prueba si el deterioro se concentra más allá de lo que la tendencia ya implica, y solo cuenta "

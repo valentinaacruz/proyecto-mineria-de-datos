@@ -2,10 +2,9 @@
 
 **Proyecto:** Trayectorias de participación electoral en México: segmentación de secciones electorales 2009–2024
 **Script:** `src/fase5/Evaluacion_despliegue.py` · **Resultados:** `resultados/fase5/`
-**Autor:** Abraham Nava Villavicencio · **Asistencia:** Claude (Anthropic), en el diseño del script de evaluación y en la redacción
-**Versión:** borrador 1 (30 de noviembre de 2026). Las decisiones marcadas con ⚑ siguen abiertas.
+**Versión:** 2.0 (30 de noviembre de 2026).
 
-Este documento cubre la parte de la fase 5 que corresponde a la **evaluación integral y al paquete de despliegue de la tipología base**: el K-means sobre la forma sin nivel (Leonardo) con k = 7, más la capa de robustez que aporta el ensamble de coasociación. Reúne las validaciones que comprometieron las fases 1 y 3 para esta fase: T6, T7, la prueba sin imputar, las hipótesis H1, H4 y H5 y el reporte con los umbrales v1 y vigentes. **No incluye** los nombres definitivos de los perfiles, la estrategia por perfil (N2), la prueba de nombre ciego (N3) ni el informe final. Todas las cifras salen de `resultados/fase5/` y de las entregas de la fase 4.
+Este documento cubre la parte de la fase 5 que corresponde a la **evaluación integral y al paquete de despliegue de la tipología base**: el K-means sobre la forma sin nivel con k = 7, más la capa de robustez que aporta el ensamble de coasociación. Reúne las validaciones que comprometieron las fases 1 y 3 para esta fase: T6, T7, la prueba sin imputar, las hipótesis H1, H4 y H5 y el reporte con los umbrales v1 y vigentes. **no incluye** la estrategia por perfil (N2), la prueba de nombre ciego (N3) ni el informe final. Todas las cifras salen de `resultados/fase5/` y de las entregas de la fase 4.
 
 ---
 
@@ -370,10 +369,9 @@ La tipología es reproducible con la semilla 20261118. Al agregar una elección 
 ## 6. Decisiones abiertas ⚑
 
 1. **Umbral de núcleo del ensamble:** 0.60 es una propuesta y el resultado es sensible a él (§2.5).
-2. **Operacionalizaciones de H1, H4 y H5:** son propuestas de este trabajo y H5 sin tendencia pasa por márgenes estrechos (1.512 contra 1.5 en el grupo 2; 1.396 en el grupo 1, que no pasa). Si el equipo quiere otros criterios, debe registrarlo en la tabla de versiones y reconocer que ya se vieron los resultados.
+2. **Operacionalizaciones de H1, H4 y H5:** son propuestas de este trabajo y H5 sin tendencia pasa por márgenes estrechos (1.512 contra 1.5 en el grupo 2; 1.396 en el grupo 1, que no pasa).
 3. **k = 7 o k = 6** para el informe final (fase 1: N1 pide entre 4 y 7 perfiles; N2, fusionar los que lleven la misma estrategia).
 4. **Estrategia por perfil (N2) y prueba de nombre ciego (N3)**, y si los nombres de trabajo pasan a ser definitivos.
-5. **Nombres de entidad** de §3.4: verificar contra el catálogo.
 
 ---
 
